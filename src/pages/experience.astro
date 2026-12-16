@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ExperienceItem from "../components/ui/ExperienceItem.astro";
+import { roles } from "../data/experience";
+import { education, profile } from "../data/profile";
+---
+
+<BaseLayout
+  path="/experience/"
+  title={"Experience & Education | " + profile.name}
+  description="Omar Awad’s work at Capgemini and STEMA, professional training with SAP EMEA and Computer and Network Engineering degree from Canadian University Dubai."
+>
+  <div class="page-intro">
+    <div class="mono">{profile.name} / Background</div>
+    <h1>
+      Experience<span>.</span>
+    </h1>
+  </div>
+  <section class="history">
+    <SectionHeading index="01" title="Work & training" />
+    {roles.map((role) => (
+      <ExperienceItem role={role} />
+    ))}
+  </section>
+  <section>
+    <SectionHeading index="02" title="Education" />
+    <article class="role">
+      <span class="mono">{education.date}</span>
+      <h3>{education.university}</h3>
+      <p>
+        {education.degree} in {education.field}
+      </p>
+    </article>
+  </section>
+</BaseLayout>

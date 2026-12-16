@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Action from "../components/ui/Action.astro";
+---
+
+<BaseLayout
+  path="/404.html"
+  title="Page not found | Omar Awad"
+  description="This page is unavailable. Return to Omar Awad’s homepage or explore selected engineering work."
+  noindex
+>
+  <div class="page-intro missing">
+    <div class="mono">Error 404</div>
+    <h1>
+      Page not found<span>.</span>
+    </h1>
+    <div class="actions">
+      <Action href="/">Return home</Action>
+      <Action href="/#work" kind="secondary">
+        Explore my work
+      </Action>
+    </div>
+  </div>
+</BaseLayout>

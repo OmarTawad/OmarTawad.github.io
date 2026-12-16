@@ -1,0 +1,40 @@
+---
+import Container from "../ui/Container.astro";
+import Action from "../ui/Action.astro";
+import { profile } from "../../data/profile";
+import { navigation } from "../../data/navigation";
+---
+
+<footer id="contact" tabindex="-1">
+  <Container>
+    <div class="closing">
+      <div>
+        <h2>
+          Get in touch<span>.</span>
+        </h2>
+        <p>{profile.focus}</p>
+      </div>
+      <div class="actions">
+        <Action href={profile.linkedin} arrow="out">
+          LinkedIn
+        </Action>
+        <Action href={profile.github} kind="secondary" arrow="out">
+          GitHub
+        </Action>
+      </div>
+    </div>
+    <div class="endline">
+      <small>
+        © {new Date().getUTCFullYear()} {profile.name}
+      </small>
+      <nav aria-label="Footer">
+        {navigation.slice(0, 3).map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+      <Action href="#top" kind="link" arrow="up">
+        Back to top
+      </Action>
+    </div>
+  </Container>
+</footer>

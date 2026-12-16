@@ -1,0 +1,23 @@
+---
+import { education } from "../../data/profile";
+import { roles } from "../../data/experience";
+const [training, analyst] = roles;
+const items = [
+  ["Education", education.university, education.date],
+  ["Degree", education.degree, education.field],
+  ["Training", training.org, training.title],
+  ["Experience", analyst.org, analyst.title],
+];
+---
+
+<dl class="credentials">
+  {items.map(([label, value, detail]) => (
+    <div>
+      <dt class="mono">{label}</dt>
+      <dd>
+        {value}
+        <small>{detail}</small>
+      </dd>
+    </div>
+  ))}
+</dl>

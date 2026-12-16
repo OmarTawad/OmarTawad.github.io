@@ -1,11 +1,20 @@
 ---
+import { navigation } from "../../data/navigation";
+interface Props {
+  lab?: boolean;
+}
+const { lab = false } = Astro.props;
 import Container from "../ui/Container.astro";
 ---
 
 <header id="top">
   <Container>
     <nav aria-label="Main">
-      <a class="mark" href="#top" aria-label="OA. — Omar Awad home">
+      <a
+        class="mark"
+        href={lab ? "#top" : "/"}
+        aria-label="OA. — Omar Awad home"
+      >
         OA<span>.</span>
       </a>
       <button
@@ -17,8 +26,15 @@ import Container from "../ui/Container.astro";
         Menu <span aria-hidden="true">+</span>
       </button>
       <div id="links">
-        {["Work", "Experience", "About", "Contact"].map((label) => (
-          <a href={"#" + label.toLowerCase()}>{label}</a>
+        {navigation.map(({ label, href }) => (
+          <a
+            href={lab ? "#" + label.toLowerCase() : href}
+            aria-current={
+              !lab && Astro.url.pathname === href ? "page" : undefined
+            }
+          >
+            {label}
+          </a>
         ))}
       </div>
     </nav>
@@ -43,5 +59,18 @@ import Container from "../ui/Container.astro";
       menu.focus();
     }
   });
-  links.onclick = () => change(false);
+  links.onclick = (event) => {
+    if (!(event.target instanceof HTMLAnchorElement)) return;
+    change(false);
+    const { hash, pathname } = event.target;
+    if (hash && pathname === location.pathname)
+      document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
+  };
+  menu.closest("nav")?.addEventListener("focusout", (event) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      !menu.closest("nav")?.contains(event.relatedTarget)
+    )
+      change(false);
+  });
 </script>

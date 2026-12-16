@@ -8,9 +8,13 @@ Show verified engineering work clearly within the first 20–30 seconds and supp
 - ADR 04. Native Windows PowerShell and Linux CI share the Node pin, LF and npm scripts. Use a phase branch from accepted main. Review peers, license, scripts and audit before changing exact dev pins and lock together. TS 6 satisfies Astro check and typescript-eslint. Never put secrets in generated HTML or public assets.
 - ADR 05. Root base serves the user Pages origin. Phase 11 only, after approval, Actions checks out accepted main, runs npm ci with lifecycle scripts disabled, validates including Astro build, uploads dist as a static Pages artifact, deploys and verifies live routes and asset responses. CI today only validates.
 
-## Provisional routes
+## Phase 03 static application
 
-`/` placeholder now, later homepage. Proposed paths include `/about/` identity, `/experience/` journey, `/work/` projects, `/work/[slug]/` cases, `/research/` archive, `/insights/` articles, `/insights/[slug]/` article and `/contact/` approved channels.
+BaseLayout supplies the skip link, navigation, main container, footer, local fonts and page metadata. SEO helpers constrain canonical URLs to the site. The home Person record includes identity and approved profiles only. Maintain the two public URLs in public/sitemap.xml when introducing routes. No social image until cleared.
+
+Structured data lives in src/data. Astro 7 loads Markdown summaries via glob and astro/zod in src/content.config.ts. Only explicitly selected summary entries reach the work list. Keep private evidence outside Git. Add research and insight collections when real entries are ready. The lab imports the same projects and adds its own CV verification notes separately.
+
+The installed React integration registers a renderer and Astro's static build includes renderer client entry points. Without hydrated islands the 219,956-byte client file has no HTML reference or browser request. No documented per-file omission switch was identified. Retain React for later islands and avoid post-build deletion. Local Chromium measured 82,375 transferred bytes including estimated headers across the home document, CSS and two fonts. Recheck after changes. The server and browser affect transfer sizes.
 
 ## Target only
 

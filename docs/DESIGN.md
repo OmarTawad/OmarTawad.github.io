@@ -96,3 +96,7 @@ Styles are local to the lab. tokens.css maps the five palette values to page, su
 The static wire drawing trades 156 SVG ellipses for detailed contours without a canvas loop or image transfer. It is decorative. Text notes explain the conceptual diagrams. The two Latin variable fonts use swap and fixed line heights. Check fallback metrics on additional operating systems before reuse. No field performance claims.
 
 Run `npm run test:lab` to generate local evidence in ignored review-artifacts. Production smoke tests use port 4322 so the lab can stay open on 4321.
+
+## Phase 03 production
+
+Use the static header to avoid obscuring anchor targets or reducing mobile reading space. The menu progressively collapses with JavaScript and stays readable without it. The approved hero, sculpture, role rows, diagrams, type and actions now share production styles. Comparison layouts and specimens keep separate lab styles. Four credibility entries balance education and work while avoiding unconfirmed certification and publication claims. The footer offers the two approved profiles, internal links and a return to the header.

@@ -1,10 +1,13 @@
 ---
-import Action from "../components/ui/Action.astro";
-import { profile } from "../data/preview-content";
+import Action from "./Action.astro";
+import { profile } from "../../data/profile";
 import Sculpture from "./Sculpture.astro";
 import Diagram from "./Diagram.astro";
-const choice = Astro.url.searchParams.get("hero");
-const mode = choice === "A" || choice === "B" ? choice : "C";
+interface Props {
+  mode?: "A" | "B" | "C";
+  experience?: string;
+}
+const { mode = "C", experience = "/experience/" } = Astro.props;
 ---
 
 <div class:list={["hero", mode]}>
@@ -43,7 +46,7 @@ const mode = choice === "A" || choice === "B" ? choice : "C";
       <Action href="#work" arrow="down">
         Explore my work
       </Action>
-      <Action href="#experience" kind="secondary">
+      <Action href={experience} kind="secondary">
         View experience
       </Action>
     </div>

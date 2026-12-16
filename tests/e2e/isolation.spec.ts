@@ -1,18 +1,23 @@
 import { test, expect } from "@playwright/test";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-test("development lab and its preview data stay out of production", async ({
+import { readFileSync, readdirSync } from "node:fs";
+test("only approved public routes and assets reach the build", async ({
   request,
 }) => {
-  expect(existsSync("dist/design-lab")).toBe(false);
   expect((await request.get("/design-lab/")).status()).toBe(404);
-  for (const name of readdirSync("dist", {
-    recursive: true,
-    encoding: "utf8",
-  })) {
-    expect(name).not.toMatch(/design-lab|\.woff2$/);
-    if (/\.(html|css|js)$/.test(name))
+  const files = readdirSync("dist", { recursive: true, encoding: "utf8" }).map(
+    (p) => p.replaceAll("\\", "/"),
+  );
+  expect(files.filter((p) => p.endsWith(".html")).sort()).toEqual([
+    "404.html",
+    "experience/index.html",
+    "index.html",
+  ]);
+  expect(files.filter((p) => p.endsWith(".woff2"))).toHaveLength(2);
+  for (const name of files) {
+    expect(name).not.toMatch(/design-lab|preview-content/);
+    if (/\.(html|css|js|txt|xml)$/.test(name))
       expect(readFileSync("dist/" + name, "utf8")).not.toMatch(
-        /NetSentinel|OA Design Lab|Young Professionals Program|\.sculpture\s*\{/,
+        /design-lab|Hero concepts|Development preview|CV-reported|ACM · Under review|\.state-Focus|Engineering foundation initialized|3\.8 \/ 4\.0/,
       );
   }
 });

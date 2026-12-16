@@ -188,3 +188,7 @@ https://github.com/OmarTawad
 ## Phase 02 usage
 
 I04 and I05 are available for the local prototype. I01–03 and personal photography remain deferred to Phase 10 or earlier clearance. The lab uses the supplied profile, degree, GPA, role periods and selected credential summaries. Treat all drawn project paths as explanatory concepts. No project diagrams, credential URLs, research URLs or CV files have been verified for release. Do not infer employment from SAP training or publish STEMA classification.
+
+## Phase 03 selection
+
+The local production build uses the supplied profile and links, degree and date, training, professional roles and short project concepts. GPA, honors, certification, leadership and publication claims remain outside public templates pending review. Keep STEMA classification unspecified. No phone, email, CV or photographs added. Original evidence and media are still outstanding.

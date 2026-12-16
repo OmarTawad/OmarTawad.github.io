@@ -1,23 +1,48 @@
 ---
-import Status from "../components/Status.mdx";
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/ui/Hero.astro";
+import Credibility from "../components/ui/Credibility.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ProjectPreview from "../components/ui/ProjectPreview.astro";
+import Action from "../components/ui/Action.astro";
+import { profile, education } from "../data/profile";
+import { selectedProjects } from "../lib/projects";
+const projects = await selectedProjects();
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Project OA. | Engineering Foundation</title>
-    <meta
-      name="description"
-      content="Engineering foundation status for Project OA."
-    />
-  </head>
-  <body>
-    <main class="mx-auto max-w-xl px-6 py-16">
-      <h1 class="mb-3 text-3xl font-semibold">Project OA.</h1>
-      <Status />
-    </main>
-  </body>
-</html>
+<BaseLayout
+  path="/"
+  title={profile.name + " | Cybersecurity, AI & Enterprise Technology"}
+  description="Explore Omar Awad’s engineering work in network security and distributed AI, along with his experience and education in Dubai."
+>
+  <Hero />
+  <Credibility />
+  <section id="work" tabindex="-1">
+    <SectionHeading index="01" title="Selected work" />
+    <div class="projects">
+      {projects.map((project) => (
+        <ProjectPreview project={project} />
+      ))}
+    </div>
+  </section>
+  <section id="about" tabindex="-1">
+    <SectionHeading index="02" title="About Omar" />
+    <div class="about">
+      <p class="subheading">
+        I’m a {education.field} graduate based in {profile.city},{" "}
+        {profile.country}.
+      </p>
+      <div>
+        <p>
+          My interests in applied engineering research start with a practical
+          question. How can a network recognize a threat when the devices it
+          connects have different limits?
+        </p>
+        <p>I speak {profile.languages.join(" and ")}.</p>
+        <Action href="/experience/" kind="link">
+          Experience and education
+        </Action>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

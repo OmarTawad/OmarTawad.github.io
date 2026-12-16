@@ -1,5 +1,47 @@
 # Project OA. progress
 
+## Phase 03 · application foundation
+
+Owner approved Concept C and Phase 02 integration. [Branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49847567338) passed before the fast-forward to 63959b9. Remote main matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49847869364) passed. The Pages source was previously owner-confirmed as GitHub Actions. The settings API returned 404 here.
+
+Phase 03 is architecturally approved. The owner authorized branch publication and fast-forward integration after hosted CI and reconfirmed the GitHub Actions Pages source. The application foundation replaces the placeholder with home, experience and a custom 404. No deployment authorized. Use npm run dev at http://127.0.0.1:4321/ and /design-lab/ for comparisons. The earlier placeholder results below are historical.
+
+Chromium production preview checks cover all three HTML outputs at six widths with Axe, keyboard and reduced motion. Reviewed desktop and mobile evidence in ignored review-artifacts/site. The lab passed all six viewport tests after restarting the prior development server. Five moderate transitive findings remain. Manual assistive technology and device review are still pending.
+
+### Phase 03 validation
+
+Node 24.24.0. Local validate passed with zero Astro diagnostics across 35 files, lint and formatting clean, 4/4 unit tests, three HTML outputs, 9/9 production tests and 18 production Axe scans. Separate test:lab passed 6/6. Hosted results above apply to Phase 02 only.
+
+- PASS — Phase 02 safely integrated.
+- PASS — Correct Phase 03 branch established.
+- PASS — Approved Concept C used.
+- PASS — Real root homepage implemented.
+- PASS — Technical placeholder removed.
+- PASS — Shared BaseLayout implemented.
+- PASS — Permanent header implemented.
+- PASS — Permanent footer implemented.
+- PASS — Functional desktop navigation.
+- PASS — Accessible mobile navigation.
+- PASS — Centralized typed professional content.
+- PASS — Content collection architecture prepared.
+- PASS — Meaningful production routes implemented.
+- PASS — No empty or broken destinations.
+- PASS — SEO metadata utilities implemented.
+- PASS — Canonical URLs correct.
+- PASS — Custom favicon implemented.
+- PASS — Custom 404 implemented.
+- PASS — Design laboratory excluded from production.
+- PASS — Original sculpture preserved.
+- PASS — No unauthorized images introduced.
+- PASS — No unnecessary client dependencies.
+- PASS — Responsive tests pass.
+- PASS — Accessibility tests pass.
+- PASS — Existing regression tests appropriately updated.
+- PASS — Actual production screenshots captured.
+- PASS — Full validation passes.
+- PASS — No production deployment.
+- PASS — Phase 03 remains uncommitted.
+
 ## Phase 02 · accepted
 
 [Phase 01 CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49842620884) passed on 3945493. Owner confirmed GitHub Actions as Pages source. Main fast-forwarded to that SHA and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49843027413) passed. No deployment performed. The prior Jekyll entry below is historical.

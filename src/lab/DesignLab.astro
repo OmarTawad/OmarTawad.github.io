@@ -5,10 +5,14 @@ import Action from "../components/ui/Action.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import ProjectPreview from "../components/ui/ProjectPreview.astro";
 import ExperienceItem from "../components/ui/ExperienceItem.astro";
-import NavigationPrototype from "../components/layout/NavigationPrototype.astro";
-import Hero from "./Hero.astro";
+import SiteHeader from "../components/layout/SiteHeader.astro";
+import Hero from "../components/ui/Hero.astro";
 import Specimens from "./Specimens.astro";
-import { profile, projects, roles, credentials } from "../data/preview-content";
+import { profile } from "../data/profile";
+import { roles } from "../data/experience";
+import { publication, credentials } from "./preview";
+import { selectedProjects } from "../lib/projects";
+const projects = await selectedProjects();
 const hero = Astro.url.searchParams.get("hero");
 const current = hero === "A" || hero === "B" ? hero : "C";
 ---
@@ -49,10 +53,10 @@ const current = hero === "A" || hero === "B" ? hero : "C";
         </div>
       </Container>
     </aside>
-    <NavigationPrototype />
+    <SiteHeader lab />
     <main id="main">
       <Container>
-        <Hero />
+        <Hero mode={current} experience="#experience" />
         <dl class="credentials">
           {credentials.map(([label, value, detail]) => (
             <div>
@@ -71,8 +75,11 @@ const current = hero === "A" || hero === "B" ? hero : "C";
             verification.
           </p>
           <div class="projects">
-            {projects.map((_, index) => (
-              <ProjectPreview index={index} />
+            {projects.map((project) => (
+              <ProjectPreview
+                project={project}
+                status={publication[project.id]}
+              />
             ))}
           </div>
         </section>
