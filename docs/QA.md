@@ -25,3 +25,7 @@ For each phase record scope, commands, counts, risks, deviations and screenshots
 Run npm run validate and npm run test:lab on the pinned runtime. tests/e2e/motion.spec.ts adds Chromium checks at the six widths above. The two narrowest emulate touch. Inspect the page with dynamic reduced motion, disrupted optional imports, keyboard navigation, rapid disclosure toggles and repeated page events. CDP counts non-passive wheel handlers. Axe covers motion at 390 and 1440 in addition to the reduced-motion matrix.
 
 Capture cold Resource Timing after the dynamic import settles and profile a 500 px wheel input followed by 750 px on the local production preview. Record browser video separately from timing. Inspect sampled frames in ignored review-artifacts/motion. Repeat on physical touch hardware and trackpads before release.
+
+## Phase 06 · walkthrough evidence
+
+Run validate and test:lab. signature.spec.ts checks all six widths, keyboard focus, constant readout height and scroll position, reduced motion, touch, repeated menu use, Axe and the script-free list. Motion tests cover a failed controller request. The lab compares the original and highlighted diagram. Review ignored review-artifacts/signature-interactions for WebM, PNG and sampled frames. Desktop 1440 × 900 and emulated touch 390 × 844. Chromium hardware coverage is pending.

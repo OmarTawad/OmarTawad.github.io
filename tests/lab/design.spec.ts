@@ -93,6 +93,14 @@ for (const width of [1440, 390, 360, 768, 1024, 1920]) {
       await expect(page).toHaveURL(new RegExp("#" + id + "$"));
       await expect(page.locator("#" + id + " h2")).toBeInViewport();
     }
+    const plain = page.locator("#plain");
+    await plain.check();
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.locator(".stage[aria-hidden=false]")).toContainText(
+      "Feature processing",
+    );
+    await plain.uncheck();
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
     await page.locator("summary").first().click();
     await expect(page.locator("details").first()).toHaveAttribute("open", "");
     const focus = page.locator("#states + .actions a").first();

@@ -9,4 +9,4 @@ verification: owner-supplied
 visibility: summary
 ---
 
-A switch requests access from an SDN controller. The concept uses a blockchain identity check to distinguish authorized and denied requests.
+A switch asks to join the network. The controller checks its identity against a blockchain ledger. The solid path illustrates permission to connect. The dashed path shows denial.

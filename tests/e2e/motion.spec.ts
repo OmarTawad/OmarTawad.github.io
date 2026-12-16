@@ -154,6 +154,10 @@ test("failed optional scripts leave native page", async ({ page }) => {
   await page.goto("/");
   await page.locator(".hero a").first().click();
   await expect(page.locator("#work h2")).toBeInViewport();
+  await page.locator(".steps button").last().click();
+  await expect(page.locator(".stage:visible")).toContainText(
+    "Feature processing",
+  );
   await page.locator("summary").first().click();
   await expect(page.locator("details p").first()).toBeVisible();
 });

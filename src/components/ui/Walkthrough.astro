@@ -1,0 +1,162 @@
+---
+import "../react-bits/spotlight.css";
+const stages = [
+  [
+    "Network traffic",
+    "Traffic from different IoT devices enters the detection system.",
+  ],
+  [
+    "Feature processing",
+    "The system turns each traffic flow into features the models can compare.",
+  ],
+  [
+    "Expert routing",
+    "A gate uses those features to choose a specialist model.",
+  ],
+  [
+    "Specialist analysis",
+    "The selected expert examines the flow for patterns it learned during training.",
+  ],
+  [
+    "Detection output",
+    "The expert’s assessment informs the intrusion decision. No live traffic is processed.",
+  ],
+];
+---
+
+<div class="walk" role="group" aria-label="NetSentinel walkthrough">
+  <div class="readout" aria-live="polite" aria-atomic="true">
+    {stages.map(([name, copy], i) => (
+      <div class="stage">
+        <strong>
+          <span class="mono">0{i + 1} / 05</span>
+          {name}
+        </strong>
+        <p>{copy}</p>
+      </div>
+    ))}
+  </div>
+  <div class="steps" hidden>
+    <button type="button" value="-1">
+      Previous
+    </button>
+    <button type="button" value="0">
+      Reset
+    </button>
+    <button type="button" value="1">
+      Next
+    </button>
+  </div>
+</div>
+<script>
+  for (const walk of document.querySelectorAll<HTMLElement>(".walk")) {
+    const figure = walk.closest("figure")!;
+    const stages = walk.querySelectorAll<HTMLElement>(".stage");
+    const controls = walk.querySelector<HTMLElement>(".steps")!;
+    const [prev, reset, next] = controls.querySelectorAll("button");
+    let current = 0;
+    function select(index: number) {
+      current = Math.max(0, Math.min(stages.length - 1, index));
+      stages.forEach((el, i) => {
+        el.setAttribute("aria-hidden", String(current !== i));
+      });
+      prev.setAttribute("aria-disabled", String(!current));
+      next.setAttribute("aria-disabled", String(current === stages.length - 1));
+      figure
+        .querySelectorAll<SVGElement>("[data-step]")
+        .forEach((node) =>
+          node.classList.toggle(
+            "selected",
+            Number(node.dataset.step) === current + 1,
+          ),
+        );
+      figure.style.setProperty(
+        "--stage-x",
+        ["8%", "19%", "34%", "61%", "89%"][current],
+      );
+      figure.style.setProperty("--stage-y", current === 3 ? "20%" : "44%");
+    }
+    for (const button of [prev, reset, next])
+      button.onclick = () => {
+        if (button.getAttribute("aria-disabled") === "true") return;
+        select(button === reset ? 0 : current + Number(button.value));
+        figure.dispatchEvent(new Event("stagechange"));
+      };
+    select(0);
+    controls.hidden = false;
+    walk.setAttribute("data-ready", "");
+  }
+</script>
+<style>
+  .walk {
+    border-top: 1px solid var(--border);
+    padding-top: var(--s4);
+    margin-top: var(--s4);
+  }
+  .walk[data-ready] .readout {
+    display: grid;
+  }
+  .stage {
+    grid-area: 1/1;
+  }
+  .stage[aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .stage strong {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    font-weight: 550;
+  }
+  .stage .mono {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .stage p {
+    font-size: var(--support);
+    margin-top: var(--s1);
+    color: var(--secondary);
+  }
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+  .steps button {
+    min-height: 44px;
+    min-width: 50px;
+    padding: 0 var(--s4);
+    font-size: var(--support);
+    border: 1px solid var(--strong);
+    border-radius: var(--radius);
+  }
+  .steps button:nth-child(2) {
+    border-color: transparent;
+    color: var(--secondary);
+    margin-right: auto;
+  }
+  .steps button:last-child {
+    color: var(--page);
+    background: var(--primary);
+  }
+  .steps button[aria-disabled="true"] {
+    color: var(--muted);
+    border-color: var(--border);
+    background: transparent;
+    cursor: default;
+  }
+  .steps button:not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--page);
+    background: var(--accent);
+  }
+  @media (max-width: 47.99rem) {
+    .walk {
+      margin-inline: var(--s2);
+    }
+    .steps button {
+      padding-inline: var(--s3);
+    }
+  }
+</style>

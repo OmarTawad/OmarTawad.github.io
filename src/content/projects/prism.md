@@ -9,4 +9,4 @@ verification: owner-supplied
 visibility: summary
 ---
 
-A coordinator selects training precision for clients with different computing resources. Their updates return to a common model.
+Clients have different computing limits. A PPO policy chooses which clients participate and selects the numerical precision for their work. Their updates feed the shared model for the next round.

@@ -107,3 +107,7 @@ OmarTawad.github.io/
 ## Phase 05 · optional motion
 
 Only the homepage loads the preference listener. A guarded dynamic import adds GSAP, ScrollTrigger and Lenis on demand. A document owns one controller with one GSAP context. Ordinary Astro navigation and BFCache page events determine its lifetime. All content, native details, anchors and navigation work independently. See [Motion](MOTION.md) for teardown and performance. No router, React hydration, CDN or deployment changes.
+
+## Phase 06 · interaction boundary
+
+Walkthrough.astro renders all five steps and one SVG. Native buttons enhance the readout independently of the optional controller. Without script the list stays visible. A stagechange event lets the existing GSAP context settle the readout. The document owns button handlers and the motion controller owns its abortable subscription. No client:load, client:idle or client:visible island. Deferring React would still charge the runtime when readers reach the feature.

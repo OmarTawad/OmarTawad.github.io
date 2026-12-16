@@ -74,3 +74,49 @@ import Container from "../ui/Container.astro";
       change(false);
   });
 </script>
+<style>
+  #links a {
+    position: relative;
+  }
+  #links a::after {
+    content: "";
+    height: 2px;
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  #links a:is(:focus-visible, [aria-current])::after {
+    transform: scaleX(1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #links a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #links a::after {
+      transition: transform var(--feedback);
+    }
+    .trigger span {
+      transition: rotate var(--feedback);
+    }
+    .trigger[aria-expanded="true"] span {
+      rotate: 180deg;
+    }
+    @media (max-width: 47.99rem) {
+      .trigger[aria-expanded="true"] + #links {
+        animation: menu-in 0.15s ease-out;
+      }
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0.84;
+      transform: translateY(-4px);
+    }
+  }
+</style>

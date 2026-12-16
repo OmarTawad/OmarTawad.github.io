@@ -100,3 +100,7 @@ Run `npm run test:lab` to generate local evidence in ignored review-artifacts. P
 ## Phase 03 production
 
 Use the static header to avoid obscuring anchor targets or reducing mobile reading space. The menu progressively collapses with JavaScript and stays readable without it. The approved hero, sculpture, role rows, diagrams, type and actions now share production styles. Comparison layouts and specimens keep separate lab styles. Four credibility entries balance education and work while avoiding unconfirmed certification and publication claims. The footer offers the two approved profiles, internal links and a return to the header.
+
+## Phase 06 · signature interactions
+
+A single NetSentinel figure pairs the selected node with a numbered explanation. Shared grid cells reserve the longest explanation. Previous, Reset and Next stay fixed while the reader advances. The precise-pointer spotlight follows the selected stage only. Compare with the unlit diagram in /design-lab/. OMAR and PRISM retain native disclosures. No precision claims, extra sculpture movement or word splitting. The menu uses a short interruptible entry with immediate close. Focus outlines remain immediate.

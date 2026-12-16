@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import Walkthrough from "./Walkthrough.astro";
 import Diagram from "./Diagram.astro";
 interface Props {
   project: CollectionEntry<"projects">;
@@ -15,7 +16,16 @@ const { Content } = await render(project);
 <article class="project">
   <figure class="media">
     <figcaption class="mono">Fig. 0{index + 1} / Conceptual flow</figcaption>
-    <Diagram index={index} />
+    {index === 0 ? (
+      <>
+        <div class="stage-light">
+          <Diagram index={index} />
+        </div>
+        <Walkthrough />
+      </>
+    ) : (
+      <Diagram index={index} />
+    )}
   </figure>
   <div>
     <span class="mono">

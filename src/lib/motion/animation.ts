@@ -101,6 +101,26 @@ export function compose(
         at,
       );
     }
+    const figure = article.querySelector("figure")!;
+    const readout = article.querySelector(".readout");
+    if (readout) {
+      const settle = gsap.from(readout, {
+        paused: true,
+        immediateRender: false,
+        duration: 0.2,
+        y: desktop ? 4 : 0,
+        opacity: 0.9,
+        ease,
+      });
+      figure.addEventListener(
+        "stagechange",
+        () => {
+          sequence.pause(0);
+          settle.restart();
+        },
+        { signal },
+      );
+    }
     details.addEventListener(
       "toggle",
       () => {

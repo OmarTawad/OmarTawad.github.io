@@ -1,0 +1,29 @@
+/* Adapted from React Bits SpotlightCard.css, David Haz 2026.
+   MIT + Commons Clause. See /react-bits-license.txt. */
+.stage-light {
+  position: relative;
+  isolation: isolate;
+}
+.stage-light:not([data-plain]) .selected {
+  stroke: var(--primary) !important;
+  stroke-width: 3.5 !important;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stage-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+      circle at var(--stage-x, 50%) var(--stage-y, 50%),
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 25%
+    );
+    opacity: 0;
+    transition: opacity var(--feedback);
+  }
+  figure:is(:hover, :focus-within) .stage-light::before {
+    opacity: 1;
+  }
+}

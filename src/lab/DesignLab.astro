@@ -74,6 +74,20 @@ const current = hero === "A" || hero === "B" ? hero : "C";
             Conceptual diagrams · Publication details are CV-reported and await
             verification.
           </p>
+          <aside class="reading">
+            <h3>Interaction review</h3>
+            <p>
+              Use Tab to inspect focus, then Next and Previous to compare the
+              five stages. Reset returns to network traffic. Compare the stage
+              lighting with the static diagram. In production, GSAP also settles
+              the explanation on each step. Reduced motion keeps changes
+              instant.
+            </p>
+            <label class="compare">
+              <input type="checkbox" id="plain" />
+              Show original diagram without emphasis
+            </label>
+          </aside>
           <div class="projects">
             {projects.map((project) => (
               <ProjectPreview
@@ -129,3 +143,28 @@ const current = hero === "A" || hero === "B" ? hero : "C";
     </footer>
   </body>
 </html>
+<style>
+  .compare {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 48px;
+    margin-block: var(--s4);
+    cursor: pointer;
+  }
+  .compare input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+  }
+  #work:has(#plain:checked) :global(.stage-light)::before {
+    display: none;
+  }
+</style>
+<script>
+  const plain = document.querySelector<HTMLInputElement>("#plain")!;
+  plain.onchange = () =>
+    document
+      .querySelector(".stage-light")
+      ?.toggleAttribute("data-plain", plain.checked);
+</script>

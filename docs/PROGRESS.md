@@ -1,5 +1,13 @@
 # Project OA. progress
 
+## Phase 06 · signature interactions
+
+Phase 05 integrated at f4f3c2e after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49926627325) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49926995303) passed.
+
+Local phase/06-signature-interactions adds the NetSentinel walkthrough, selective SpotlightCard CSS adaptation, navigation feedback and lab comparison. See [Motion](MOTION.md) and [QA](QA.md) for profiling and recordings. No dependency changes. Five moderate transitive findings remain. Owner visually accepted Phase 06 and authorized branch publication and integration after hosted CI. Pages source reconfirmed as GitHub Actions. No deployment.
+
+Node 24.24.0 and npm 11.21.3. Local validate passed with zero diagnostics across 43 files, clean lint and formatting, four unit tests, three static pages and 24 production browser tests. All 12 development tests and 34 Axe scans passed. Reviewed 11 recordings in review-artifacts/signature-interactions. Cold transfer was 139,992 bytes. Lifecycle review included 100 interaction cycles and 50 confirmed Chrome cache restorations. Physical device and assistive technology review remain pending.
+
 ## Phase 05 · motion review
 
 Phase 04 integrated at 6f8013b after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49923107834) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49923372023) passed. Pages source reconfirmed by owner after settings API 404.
