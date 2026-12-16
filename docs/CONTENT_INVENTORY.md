@@ -184,3 +184,7 @@ https://www.linkedin.com/in/omartawad/
 
 GitHub:
 https://github.com/OmarTawad
+
+## Phase 02 usage
+
+I04 and I05 are available for the local prototype. I01–03 and personal photography remain deferred to Phase 10 or earlier clearance. The lab uses the supplied profile, degree, GPA, role periods and selected credential summaries. Treat all drawn project paths as explanatory concepts. No project diagrams, credential URLs, research URLs or CV files have been verified for release. Do not infer employment from SAP training or publish STEMA classification.

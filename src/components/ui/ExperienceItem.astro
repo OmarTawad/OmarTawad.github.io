@@ -1,0 +1,16 @@
+---
+import type { roles } from "../../data/preview-content";
+interface Props {
+  role: (typeof roles)[number];
+}
+const { role } = Astro.props;
+---
+
+<article class="role">
+  <span class="mono">{role.dates}</span>
+  <div>
+    <h3>{role.org}</h3>
+    <p>{role.title}</p>
+  </div>
+  <p>{role.focus}</p>
+</article>

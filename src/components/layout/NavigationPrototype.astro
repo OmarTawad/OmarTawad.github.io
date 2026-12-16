@@ -1,0 +1,47 @@
+---
+import Container from "../ui/Container.astro";
+---
+
+<header id="top">
+  <Container>
+    <nav aria-label="Main">
+      <a class="mark" href="#top" aria-label="OA. — Omar Awad home">
+        OA<span>.</span>
+      </a>
+      <button
+        class="trigger"
+        aria-controls="links"
+        aria-expanded="false"
+        hidden
+      >
+        Menu <span aria-hidden="true">+</span>
+      </button>
+      <div id="links">
+        {["Work", "Experience", "About", "Contact"].map((label) => (
+          <a href={"#" + label.toLowerCase()}>{label}</a>
+        ))}
+      </div>
+    </nav>
+  </Container>
+</header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>(".trigger")!;
+  const links = document.getElementById("links")!;
+  const compact = matchMedia("(max-width: 47.99rem)");
+  function change(open: boolean) {
+    menu.hidden = !compact.matches;
+    menu.setAttribute("aria-expanded", String(open));
+    links.hidden = compact.matches && !open;
+    menu.querySelector("span")!.textContent = open ? "−" : "+";
+  }
+  change(false);
+  compact.addEventListener("change", () => change(false));
+  menu.onclick = () => change(Boolean(links.hidden));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && compact.matches && !links.hidden) {
+      change(false);
+      menu.focus();
+    }
+  });
+  links.onclick = () => change(false);
+</script>

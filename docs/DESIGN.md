@@ -84,3 +84,15 @@ Best fit for mixed recruiting, enterprise and technical readers. It gives a face
 ## Decision test
 
 Compare all three at the same widths with identical approved content and no motion. Ask a recruiter to restate the field within 30 seconds and an engineer to find the first case's limitations. Reject any option that delays the CV, loses focus order or obscures evidence. Owner selected C. No user testing is claimed.
+
+## Phase 02 · local visual review
+
+Run `npm run dev` with pinned Node 24.24.0. Open http://127.0.0.1:4321/design-lab/ and use A, B or C in the review bar. The design lab link jumps to specimens. C is the approved composition. A tests a typographic portrait substitute and B gives a routing question visual priority. The owner approved Concept C, Obsidian and Carbon backgrounds, Ivory and Silver type, Cobalt accents, Geist Variable, JetBrains Mono Variable, the OA. mark, the original sculpture, editorial spacing and grids, buttons and focus treatments. Photography remains open.
+
+Astro injects the route only for dev and evaluates its query on each request. The entry lives outside pages. Production tests reject lab output and keep the root fixture independent. The lab uses static Astro components, native disclosures, a responsive navigation script and no React hydration. Project previews and role entries consume typed CV data. Action renders real links or a disabled button specimen. Text labels replace logos. Future motion can target the diagram and filament groups directly.
+
+Styles are local to the lab. tokens.css maps the five palette values to page, surface, text, action, focus, selection and inverse roles. Added lighter secondary text, visible strong boundaries and a pale focus outline. Use dark lettering on cobalt. typography.css covers ten roles with Geist and JetBrains Mono. lab.css composes the shell and interactive states. The spacing steps run from 4 to 96 CSS pixels at default settings. The content cap is 82rem, editorial measure 64rem and prose 62ch. Four columns become eight at 48rem and twelve at 64rem. Project rows stack below 64rem, and navigation collapses below 48rem.
+
+The static wire drawing trades 156 SVG ellipses for detailed contours without a canvas loop or image transfer. It is decorative. Text notes explain the conceptual diagrams. The two Latin variable fonts use swap and fixed line heights. Check fallback metrics on additional operating systems before reuse. No field performance claims.
+
+Run `npm run test:lab` to generate local evidence in ignored review-artifacts. Production smoke tests use port 4322 so the lab can stay open on 4321.

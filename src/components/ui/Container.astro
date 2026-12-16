@@ -1,0 +1,9 @@
+---
+interface Props {
+  reading?: boolean;
+}
+---
+
+<div class:list={["wrap", { reading: Astro.props.reading }]}>
+  <slot />
+</div>

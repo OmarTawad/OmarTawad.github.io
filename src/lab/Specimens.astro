@@ -1,0 +1,83 @@
+---
+import Action from "../components/ui/Action.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+const colors = [
+  "page",
+  "raised",
+  "primary",
+  "secondary",
+  "muted",
+  "accent",
+  "hover",
+  "active",
+  "border",
+  "strong",
+  "focus",
+  "selection",
+  "selected-text",
+  "inverse-text",
+  "inverse",
+];
+const scale = [
+  "display",
+  "large",
+  "heading",
+  "subheading",
+  "lead",
+  "body",
+  "support",
+  "mono",
+  "nav",
+  "caption",
+];
+---
+
+<section id="system">
+  <SectionHeading index="04" title="Design system" />
+  <h3>Color roles</h3>
+  <div class="swatches">
+    {colors.map((c) => (
+      <div>
+        <i style={`background:var(--${c})`}></i>
+        {c}
+      </div>
+    ))}
+  </div>
+  <h3>Type scale</h3>
+  {scale.map((c, i) => (
+    <div class="sample">
+      <span class="mono">{c}</span>
+      <span class={c}>
+        {i < 4
+          ? "Omar Awad"
+          : i === 7
+            ? "FIG 01 / ROUTING"
+            : "Engineering intelligence."}
+      </span>
+    </div>
+  ))}
+  <h3 id="states">Actions</h3>
+  <div class="actions">
+    <Action href="#work" arrow="down">
+      Explore my work
+    </Action>
+    <Action kind="secondary" href="#experience">
+      View experience
+    </Action>
+    <Action kind="link" href="#top" arrow="up">
+      Back to top
+    </Action>
+    <Action>Disabled example</Action>
+  </div>
+  <div class="actions" aria-label="Static button state examples" role="group">
+    {["Default", "Hover", "Active", "Focus"].map((s) => (
+      <span class={"action primary state-" + s}>{s}</span>
+    ))}
+  </div>
+  <h3>Responsive columns</h3>
+  <div class="columns">
+    {Array.from({ length: 12 }, (_, i) => (
+      <span>{i + 1}</span>
+    ))}
+  </div>
+</section>

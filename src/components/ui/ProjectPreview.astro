@@ -1,0 +1,29 @@
+---
+import { projects } from "../../data/preview-content";
+import Diagram from "../../lab/Diagram.astro";
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+const p = projects[index];
+---
+
+<article class="project">
+  <div class="media">
+    <Diagram index={index} />
+  </div>
+  <div>
+    <span class="mono">
+      0{index + 1} / {p.category}
+    </span>
+    <h3>{p.title}</h3>
+    <p>{p.summary}</p>
+    <p class="caption">{p.status} · CV-reported</p>
+    <details>
+      <summary>
+        Concept notes<span class="sr"> for {p.title}</span>
+      </summary>
+      <p>{p.detail}</p>
+    </details>
+  </div>
+</article>

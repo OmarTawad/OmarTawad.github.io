@@ -1,0 +1,32 @@
+---
+interface Props {
+  href?: string;
+  kind?: "primary" | "secondary" | "link";
+  arrow?: "down" | "up" | "out" | "none";
+}
+const { href, kind = "primary", arrow = "none" } = Astro.props;
+---
+
+{href ? (
+  <a href={href} class:list={["action", kind]}>
+    <slot />
+    {arrow !== "none" && (
+      <svg
+        class={arrow}
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.65"
+        aria-hidden="true"
+      >
+        <path d="M10 2v15m-7-7 7 7 7-7" />
+      </svg>
+    )}
+  </a>
+) : (
+  <button disabled class:list={["action", kind]}>
+    <slot />
+  </button>
+)}

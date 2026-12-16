@@ -1,0 +1,57 @@
+:root {
+  --obsidian: #0b0b0d;
+  --carbon: #161619;
+  --ivory: #f2f2ee;
+  --silver: #a1a1aa;
+  --cobalt: #668cff;
+  --page: var(--obsidian);
+  --raised: var(--carbon);
+  --primary: var(--ivory);
+  --secondary: #bcbcc6;
+  --muted: var(--silver);
+  --accent: var(--cobalt);
+  --hover: #88a6ff;
+  --active: #587ef0;
+  --border: #303036;
+  --strong: #81818b;
+  --focus: #adc3ff;
+  --selection: var(--cobalt);
+  --selected-text: var(--page);
+  --inverse-text: var(--page);
+  --inverse: var(--ivory);
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+  --gutter: clamp(1.25rem, 6vw, 7rem);
+  --max: 82rem;
+  --editorial: 64rem;
+  --reading: 62ch;
+  --section: clamp(3rem, 7vw, 7rem);
+  --gap: clamp(1rem, 2.5vw, 3rem);
+  --radius: 5px;
+  --small: 2px;
+  --round: 50%;
+  --line: 1px;
+  --bold: 2px;
+  --offset: 4px;
+  --above: 1;
+  --overlay: 5;
+  --cols: 4;
+  --feedback: 150ms ease-out;
+}
+@media (min-width: 48rem) {
+  :root {
+    --cols: 8;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --cols: 12;
+  }
+}

@@ -41,3 +41,7 @@ Write in the first person for individual decisions and identify team scope expli
 ## Accepted strategy
 
 Concept C links the person to the engineering decision. Begin with original technical graphics. Use the CV inventory for preview content. Keep experience, education, training and leadership separate.
+
+## Phase 02 preview
+
+Concept C pairs the owner’s name with “Engineering intelligence. Securing technology.” and a static system illustration. A and B are comparison layouts. The preview uses Dubai, education and CV-reported experience without implying SAP employment or classifying STEMA. Public release still requires confirmation of claims and final copy. Work and experience replace unavailable downloads.

@@ -1,0 +1,77 @@
+---
+/* A single continuous, twisted ring sampled into fine cross sections.
+   Draw back to front to layer the brighter contours. */
+const tau = Math.PI * 2;
+const rings = Array.from({ length: 156 }, (_, i) => {
+  const t = (tau * i) / 156;
+  const x = 310 + 174 * Math.cos(t) + 30 * Math.cos(2 * t + 0.5);
+  const y =
+    292 + 134 * Math.sin(t) - 50 * Math.cos(t) + 27 * Math.sin(2 * t + 0.5);
+  const twist = 2 * t + 0.7;
+  const r = 98 + 22 * Math.sin(3 * t);
+  const angle = (t * 180) / Math.PI + 28 * Math.sin(2 * t);
+  const depth = Math.sin(t + 0.55);
+  return {
+    depth,
+    x,
+    y,
+    angle,
+    r,
+    width: r * (0.39 + 0.34 * Math.sin(twist)),
+    light: Math.round(56 + 40 * Math.sin(3 * t + 0.8) ** 2),
+  };
+}).sort((a, b) => a.depth - b.depth);
+---
+
+<svg class="sculpture" viewBox="0 0 640 590" aria-hidden="true" fill="none">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--muted)" opacity=".31" />
+    </pattern>
+    <radialGradient id="fall">
+      <stop offset="0" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="field">
+      <rect width="640" height="590" fill="url(#fall)" />
+    </mask>
+  </defs>
+  <rect width="640" height="590" fill="url(#dots)" mask="url(#field)" />
+  <g stroke="var(--strong)" opacity=".56" stroke-width=".8">
+    <circle cx="320" cy="290" r="255" stroke-dasharray="2 5" />
+    <path d="M10 295H630M320 16V566" stroke-dasharray="4 7" />
+    <path d="M32 63h14m-7-7v14m555-7h14m-7-7v14M32 518h14m-7-7v14m555-7h14m-7-7v14" />
+  </g>
+  <g class="filaments" stroke-width="1.25">
+    {rings.map(({ x, y, angle, r, width, light }) => (
+      <ellipse
+        cx={x.toFixed(1)}
+        cy={y.toFixed(1)}
+        rx={r.toFixed(2)}
+        ry={width.toFixed(2)}
+        transform={`rotate(${angle.toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})`}
+        stroke={`color-mix(in srgb,var(--accent) ${light}%,var(--page))`}
+      />
+    ))}
+  </g>
+  <g stroke="var(--secondary)" stroke-width=".8">
+    <path d="M487 154l46-49h64M126 397l-39 53H30" />
+  </g>
+  {[
+    [487, 154],
+    [126, 397],
+  ].map(([x, y]) => (
+    <g>
+      <circle cx={x} cy={y} r="9" fill="var(--page)" stroke="var(--accent)" />
+      <circle cx={x} cy={y} r="3.6" fill="var(--primary)" />
+    </g>
+  ))}
+  <g fill="var(--secondary)" font-size="17" font-family="var(--code)">
+    <text x="537" y="95">
+      01 / IN
+    </text>
+    <text x="28" y="472">
+      02 / OUT
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+---
+import "../styles/lab.css";
+import Container from "../components/ui/Container.astro";
+import Action from "../components/ui/Action.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ProjectPreview from "../components/ui/ProjectPreview.astro";
+import ExperienceItem from "../components/ui/ExperienceItem.astro";
+import NavigationPrototype from "../components/layout/NavigationPrototype.astro";
+import Hero from "./Hero.astro";
+import Specimens from "./Specimens.astro";
+import { profile, projects, roles, credentials } from "../data/preview-content";
+const hero = Astro.url.searchParams.get("hero");
+const current = hero === "A" || hero === "B" ? hero : "C";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Omar Awad · Design lab / {current}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <aside aria-label="Design laboratory">
+      <Container>
+        <div class="tools">
+          <a href="#system" class="mono">
+            Design lab <span>↓</span>
+          </a>
+          <nav aria-label="Hero concepts">
+            {["Editorial", "Engineering", "Balanced"].map((label, i) => {
+              const letter = "ABC"[i];
+              return (
+                <a
+                  href={"?hero=" + letter}
+                  aria-label={letter + " " + label}
+                  aria-current={current === letter ? "page" : undefined}
+                >
+                  {letter} <span>{label}</span>
+                </a>
+              );
+            })}
+          </nav>
+          <span class="caption">Development preview</span>
+        </div>
+      </Container>
+    </aside>
+    <NavigationPrototype />
+    <main id="main">
+      <Container>
+        <Hero />
+        <dl class="credentials">
+          {credentials.map(([label, value, detail]) => (
+            <div>
+              <dt class="mono">{label}</dt>
+              <dd>
+                {value}
+                <small>{detail}</small>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <section id="work">
+          <SectionHeading index="01" title="Selected work" />
+          <p class="note">
+            Conceptual diagrams · Publication details are CV-reported and await
+            verification.
+          </p>
+          <div class="projects">
+            {projects.map((_, index) => (
+              <ProjectPreview index={index} />
+            ))}
+          </div>
+        </section>
+        <section id="experience">
+          <SectionHeading index="02" title="Experience & training" />
+          {roles.map((role) => (
+            <ExperienceItem role={role} />
+          ))}
+        </section>
+        <section id="about">
+          <SectionHeading index="03" title="About Omar" />
+          <div class="about">
+            <p class="subheading">
+              I’m Omar Awad, a technology and engineering professional based in
+              Dubai, United Arab Emirates.
+            </p>
+            <div>
+              <p>
+                My focus spans cybersecurity, artificial intelligence and
+                enterprise technology. I studied Computer and Network
+                Engineering at Canadian University Dubai.
+              </p>
+              <p>Arabic and English</p>
+            </div>
+          </div>
+        </section>
+        <Specimens />
+      </Container>
+    </main>
+    <footer id="contact">
+      <Container>
+        <h2>
+          Get in touch<span>.</span>
+        </h2>
+        <div class="actions">
+          <Action href={profile.linkedin} arrow="out">
+            LinkedIn
+          </Action>
+          <Action href={profile.github} arrow="out" kind="secondary">
+            GitHub
+          </Action>
+          <Action href="#top" kind="link" arrow="up">
+            Back to top
+          </Action>
+        </div>
+      </Container>
+    </footer>
+  </body>
+</html>

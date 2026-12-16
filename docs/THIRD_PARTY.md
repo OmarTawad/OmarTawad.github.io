@@ -66,3 +66,9 @@ Both audits returned five moderate findings and zero low, high or critical. One 
 The empty 6.2.0 package is excluded in upstream descriptions. SVGO 4.1.0 and css-select 6 both require ^7.0.0. css-select 7 accepts ^8.0.0 but exceeds SVGO's ^6.0.0 and leaves its direct parser dependency unresolved. Current stable Astro and SVGO provide no supported patched path. A major override would bypass both contracts and could change selector behavior. No override or downgrade.
 
 Do not process untrusted SVG or selector inputs, including in contributed build assets. Malformed selectors could exhaust the build stack or alter serialized CSS. Pages serves prebuilt files with no request-time optimizer. Before 05 and again before 10, and before accepting SVG assets, repeat npm audit --json, npm ls and npm explain, inspect registry ranges and retest a supported update with clean install, representative trusted SVG output comparisons and full validation.
+
+## Phase 02 · typography
+
+Pinned @fontsource-variable/geist and @fontsource-variable/jetbrains-mono at 5.3.1 as development dependencies. Registry metadata identified the [Fontsource font-files repository](https://github.com/fontsource/font-files), no package scripts or dependencies, and SIL OFL 1.1. The packages retain the original LICENSE files for the Geist Project Authors (2024) and JetBrains Mono Project Authors (2020). Keep the copyright and license with redistributed fonts and review reserved name conditions before changes.
+
+Only Latin upright weight-variable WOFF2 files load from local Vite paths. Geist is 29,400 bytes and JetBrains Mono is 40,404 bytes. No external font requests or production font copies. The installation audit still reports five moderate findings from the three existing css-what advisories and no high or critical findings. Continue the SVG restrictions. All lab geometry is internally authored.

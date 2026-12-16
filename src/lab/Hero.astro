@@ -1,0 +1,67 @@
+---
+import Action from "../components/ui/Action.astro";
+import { profile } from "../data/preview-content";
+import Sculpture from "./Sculpture.astro";
+import Diagram from "./Diagram.astro";
+const choice = Astro.url.searchParams.get("hero");
+const mode = choice === "A" || choice === "B" ? choice : "C";
+---
+
+<div class:list={["hero", mode]}>
+  <div class="intro">
+    <div class="mono location">
+      <span aria-hidden="true"></span>
+      {profile.location}
+    </div>
+    {mode === "B" ? (
+      <>
+        <p class="byline">{profile.name}</p>
+        <h1>
+          Intelligence <br />
+          in motion<span>.</span>
+        </h1>
+      </>
+    ) : (
+      <h1>
+        {profile.name}
+        <span>.</span>
+      </h1>
+    )}
+    {mode === "C" && (
+      <p class="statement">
+        Engineering intelligence.
+        <br />
+        Securing technology.
+      </p>
+    )}
+    <p class="lead">
+      {mode === "A"
+        ? "I’m a technology and engineering professional focused on cybersecurity, artificial intelligence and enterprise technology."
+        : profile.focus}
+    </p>
+    <div class="actions">
+      <Action href="#work" arrow="down">
+        Explore my work
+      </Action>
+      <Action href="#experience" kind="secondary">
+        View experience
+      </Action>
+    </div>
+  </div>
+  {mode === "C" ? (
+    <Sculpture />
+  ) : mode === "A" ? (
+    <div class="print" aria-hidden="true">
+      <b>OA.</b>
+      <span class="mono">Omar Awad / Dubai</span>
+    </div>
+  ) : (
+    <div class="blueprint">
+      <Diagram index={0} />
+      <span class="sr">
+        A gate routes network traffic to a specialist for detection.
+      </span>
+      <span class="mono">NetSentinel / routing concept</span>
+    </div>
+  )}
+</div>
