@@ -1,4 +1,49 @@
-# Phase 00 · 2026-12-16
+# Project OA. progress
+
+## Phase 01 · brand strategy and creative direction
+
+**Architecturally accepted.** Concept C, evidence-led credibility, photo-independent development, the route and motion plans, provisional Obsidian and Geist-first evaluation are approved. Phase 00 was integrated by authorized fast-forward to 6a06a62 on local and remote main. Local phase/01-brand-strategy starts there. [Foundation on main](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49838893913) passed. GitHub separately triggered [Pages](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49838892728) on the authorized push. Its Jekyll build failed. Hosting remains unresolved. Review Pages configuration before any future main push. No hosting changes or deployment retries in this phase.
+
+[Brand and document index](BRAND.md) records the approved Hybrid Technology Professional direction and Intelligence in Motion concept. Ten documentation files cover six audiences, five pillars, nine proposed routes, seven homepage sections, three case proposals, 31 inventory records and three composition alternatives. No personal claim or asset is cleared by this work.
+
+### Remaining decisions
+
+Confirm final wording, evidence and permissions before release. Media can wait until Phase 10.
+
+### Verification
+
+Local baseline passed before integration. Phase 01 npm run validate passed on Node 24.24.0 with zero Astro diagnostics, lint and formatting clean, 2/2 unit tests, one static index page and 7/7 Chromium tests including six Axe scans and scripting disabled. All ten changed documents were reviewed. Local Markdown links resolved and the targeted privacy scan found no matches. Source, routes, tests, dependencies and workflows match main. These checks cover the placeholder only. The Phase 00 security findings and limitations below remain in force. Emil guidance was consulted as local text only.
+
+### Phase 01 checklist
+
+- PASS — Phase 00 foundation verified.
+- PASS — Correct phase branch established.
+- PASS — Hybrid creative direction documented.
+- PASS — Professional identity pillars documented.
+- PASS — Target audience profiles completed.
+- PASS — Brand voice defined.
+- PASS — Copy candidates created.
+- PASS — Proposed visual direction documented.
+- PASS — Information architecture specified.
+- PASS — Homepage storytelling specified.
+- PASS — Three flagship case study concepts created.
+- PASS — Case study content template created.
+- PASS — Content inventory created.
+- PASS — Photography direction established.
+- PASS — Motion storytelling strategy documented.
+- PASS — Design resources appropriately applied.
+- PASS — Three homepage composition concepts prepared.
+- PASS — Recommended composition justified.
+- PASS — Provisional decisions clearly marked.
+- PASS — Unverified content clearly identified.
+- PASS — No unauthorized personal content published.
+- PASS — No final UI implementation introduced.
+- PASS — No unnecessary dependencies added.
+- PASS — Existing validation suite passes.
+- PASS — Progress documentation updated.
+- PASS — Owner review requirements documented.
+
+## Phase 00 · 2026-12-16
 
 IMPLEMENTED — Local static foundation, instructions, documentation, locked toolchain, CI definition and test suites on phase/00-initialization. Starting main matched remote 7d0f56c. Only the root page exists.
 
