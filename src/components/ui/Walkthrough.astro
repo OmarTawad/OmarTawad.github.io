@@ -124,6 +124,8 @@ const stages = [
     margin-top: var(--s3);
   }
   .steps button {
+    /* Inverting text and surface colors must be atomic. */
+    transition: border-color var(--feedback);
     min-height: 44px;
     min-width: 50px;
     padding: 0 var(--s4);

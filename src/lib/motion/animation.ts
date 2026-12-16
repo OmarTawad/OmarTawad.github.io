@@ -58,7 +58,6 @@ export function compose(
       gsap.from(target, {
         scrollTrigger: { trigger: target, start: "top 94%", once: true },
         y: 14,
-        opacity: 0.82,
         duration: 0.44,
         ease,
       });
@@ -109,7 +108,6 @@ export function compose(
         immediateRender: false,
         duration: 0.2,
         y: desktop ? 4 : 0,
-        opacity: 0.9,
         ease,
       });
       figure.addEventListener(

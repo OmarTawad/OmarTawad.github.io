@@ -52,6 +52,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       else await previous.click();
       await expect(active).toContainText("Specialist analysis");
       await page.emulateMedia({ reducedMotion: "no-preference" });
+      await expect(reset).toHaveCSS("transition-property", "border-color");
       await reset.click();
       await expect(active).toContainText("Network traffic");
       expect(
@@ -61,9 +62,10 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       ).toBe(0);
       if (width === 390 || width === 1440)
         expect(
-          (await new AxeBuilder({ page }).analyze()).violations.map(
-            (v) => v.id,
-          ),
+          (await new AxeBuilder({ page }).analyze()).violations.map((v) => [
+            v.id,
+            v.nodes.map((n) => [n.target, n.failureSummary]),
+          ]),
         ).toEqual([]);
       if (width < 768) {
         await page.evaluate(() => scrollTo(0, 0));
