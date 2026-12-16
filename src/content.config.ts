@@ -9,6 +9,8 @@ const projects = defineCollection({
     title: z.string().min(1),
     category: z.string(),
     summary: z.string(),
+    problem: z.string().min(1),
+    action: z.string().min(1),
     diagram: z.number().int().min(0).max(2),
     verification: z.enum(["owner-supplied", "verified"]),
     visibility: z.enum(["summary", "draft", "private"]).default("draft"),

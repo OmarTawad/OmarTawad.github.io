@@ -17,7 +17,7 @@ test("only approved public routes and assets reach the build", async ({
     expect(name).not.toMatch(/design-lab|preview-content/);
     if (/\.(html|css|js|txt|xml)$/.test(name))
       expect(readFileSync("dist/" + name, "utf8")).not.toMatch(
-        /design-lab|Hero concepts|Development preview|CV-reported|ACM · Under review|\.state-Focus|Engineering foundation initialized|3\.8 \/ 4\.0/,
+        /design-lab|Hero concepts|Development preview|CV-reported|Magna Cum Laude|3\.8\/4\.0|Security\+|SAP certifications|Vice President|IEEE · Published|ACM · Under review|\.state-Focus|Engineering foundation initialized|3\.8 \/ 4\.0/,
       );
   }
 });

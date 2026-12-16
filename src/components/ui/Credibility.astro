@@ -1,23 +1,38 @@
 ---
 import { education } from "../../data/profile";
 import { roles } from "../../data/experience";
-const [training, analyst] = roles;
-const items = [
-  ["Education", education.university, education.date],
-  ["Degree", education.degree, education.field],
-  ["Training", training.org, training.title],
-  ["Experience", analyst.org, analyst.title],
-];
+import { preview } from "../../data/home";
 ---
 
-<dl class="credentials">
-  {items.map(([label, value, detail]) => (
-    <div>
-      <dt class="mono">{label}</dt>
-      <dd>
-        {value}
-        <small>{detail}</small>
-      </dd>
+<dl class="credentials record">
+  <div>
+    <dt class="mono">Education · {education.date}</dt>
+    <dd>
+      {education.university}
+      <small>
+        {education.degree} in {education.field}
+      </small>
+      {preview && <small class="honors">{preview.honors}</small>}
+    </dd>
+  </div>
+  <div>
+    <dt class="mono">Training</dt>
+    <dd>
+      {roles[0].org}
+      <small>{roles[0].title}</small>
+    </dd>
+  </div>
+  <div>
+    <dt class="mono">Experience</dt>
+    <dd>
+      {roles[1].org}
+      <small>{roles[1].title}</small>
+    </dd>
+  </div>
+  {preview && (
+    <div class="certs">
+      <dt class="mono">Credentials</dt>
+      <dd>{preview.credentials}</dd>
     </div>
-  ))}
+  )}
 </dl>

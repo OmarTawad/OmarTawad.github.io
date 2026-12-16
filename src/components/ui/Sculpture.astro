@@ -23,7 +23,13 @@ const rings = Array.from({ length: 156 }, (_, i) => {
 }).sort((a, b) => a.depth - b.depth);
 ---
 
-<svg class="sculpture" viewBox="0 0 640 590" aria-hidden="true" fill="none">
+<svg
+  data-motion="sculpture"
+  class="sculpture"
+  viewBox="0 0 640 590"
+  aria-hidden="true"
+  fill="none"
+>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="var(--muted)" opacity=".31" />

@@ -1,5 +1,15 @@
 # Project OA. progress
 
+## Phase 04 · homepage review
+
+Phase 03 integrated at 732d848 after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49920039591) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49920365755) passed.
+
+Phase 04 received architectural and visual approval. The owner approved Git publication and integration after hosted CI and reconfirmed the GitHub Actions Pages source. Branch phase/04-homepage retains Concept C and adds an editorial project showcase, professional journey, expertise, research, outreach and contact. Review the development homepage at http://127.0.0.1:4321/ and ignored review-artifacts/homepage. Publication approval remains pending. No deployment or motion dependencies. Five moderate transitive findings remain.
+
+Node 24.24.0. Local validate passed (37 files with zero Astro diagnostics, lint, formatting, four unit tests, three static pages and nine Chromium tests). Twelve development tests passed across the lab and homepage. Six widths from 360 to 1920 px, 30 automated Axe scans total. Manual device and screen reader review remains pending.
+
+Cold Chromium preview transferred about 84.7 kB versus 82,375 bytes in Phase 03. The increase came from homepage markup, conceptual drawings and inline styling. Font transfers and shared CSS stayed constant. This local measurement does not establish field performance.
+
 ## Phase 03 · application foundation
 
 Owner approved Concept C and Phase 02 integration. [Branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49847567338) passed before the fast-forward to 63959b9. Remote main matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49847869364) passed. The Pages source was previously owner-confirmed as GitHub Actions. The settings API returned 404 here.

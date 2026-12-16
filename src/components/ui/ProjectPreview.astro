@@ -13,19 +13,22 @@ const { Content } = await render(project);
 ---
 
 <article class="project">
-  <div class="media">
+  <figure class="media">
+    <figcaption class="mono">Fig. 0{index + 1} / Conceptual flow</figcaption>
     <Diagram index={index} />
-  </div>
+  </figure>
   <div>
     <span class="mono">
       0{index + 1} / {p.category}
     </span>
     <h3>{p.title}</h3>
-    <p>{p.summary}</p>
+    <p class="lead">{p.summary}</p>
+    <p>{p.problem}</p>
     {status && <p class="caption">{status} · CV-reported</p>}
     <details>
       <summary>
-        Concept notes<span class="sr"> for {p.title}</span>
+        {p.action}
+        <span class="sr"> for {p.title}</span>
       </summary>
       <Content />
     </details>

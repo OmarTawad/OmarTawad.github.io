@@ -160,6 +160,21 @@ for (const width of [1440, 390, 360, 768, 1024, 1920]) {
           "true",
         );
         await expect(page.locator(".project")).toHaveCount(3);
+        for (const id of [
+          "work",
+          "journey",
+          "expertise",
+          "research",
+          "about",
+          "contact",
+        ])
+          await expect(page.locator("#" + id + " h2")).toBeVisible();
+        for (const control of await page.locator("summary").all()) {
+          await control.focus();
+          await page.keyboard.press("Enter");
+          await expect(control.locator("+ p")).toBeVisible();
+          await page.keyboard.press("Space");
+        }
         await page.locator('.hero a[href="#work"]').click();
         await expect(page.locator("#work h2")).toBeInViewport();
         await page.locator(".hero a").last().click();
@@ -183,7 +198,11 @@ test.describe("Static content", () => {
       await expect(page.locator("#links a").first()).toBeVisible();
       if (path === "/") {
         await expect(page.locator(".statement")).toBeVisible();
-        await page.locator("summary").first().click();
+        for (const control of await page.locator("summary").all()) {
+          await control.click();
+          await expect(control.locator("+ p")).toBeVisible();
+        }
+        await expect(page.locator("main h2")).toHaveCount(5);
         await expect(page.locator("details p").first()).toBeVisible();
       }
     }

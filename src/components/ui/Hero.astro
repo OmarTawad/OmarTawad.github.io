@@ -11,7 +11,7 @@ const { mode = "C", experience = "/experience/" } = Astro.props;
 ---
 
 <div class:list={["hero", mode]}>
-  <div class="intro">
+  <div class="intro" data-motion="intro">
     <div class="mono location">
       <span aria-hidden="true"></span>
       {profile.location}

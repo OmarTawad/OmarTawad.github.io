@@ -7,6 +7,8 @@ import ProjectPreview from "../components/ui/ProjectPreview.astro";
 import Action from "../components/ui/Action.astro";
 import { profile, education } from "../data/profile";
 import { selectedProjects } from "../lib/projects";
+import { fields, milestones, studies, preview } from "../data/home";
+import "../styles/home.css";
 const projects = await selectedProjects();
 ---
 
@@ -18,30 +20,80 @@ const projects = await selectedProjects();
   <Hero />
   <Credibility />
   <section id="work" tabindex="-1">
-    <SectionHeading index="01" title="Selected work" />
-    <div class="projects">
-      {projects.map((project) => (
-        <ProjectPreview project={project} />
+    <SectionHeading index="01" title="Selected engineering work" />
+    <div class="showcase">
+      <ProjectPreview project={projects[0]} />
+      <div class="pair">
+        {projects.slice(1).map((project) => (
+          <ProjectPreview project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="journey">
+    <SectionHeading index="02" title="Professional journey" />
+    <ol class="timeline">
+      {milestones.map((m) => (
+        <li>
+          <span class="mono">{m.dates}</span>
+          <div>
+            <h3>{m.org}</h3>
+            <p>{m.title}</p>
+          </div>
+          <p>{m.note}</p>
+        </li>
+      ))}
+    </ol>
+    <Action kind="link" href="/experience/">
+      Full experience and education
+    </Action>
+  </section>
+  <section id="expertise">
+    <SectionHeading index="03" title="Areas of expertise" />
+    <div class="disciplines">
+      {fields.map(([title, source, copy]) => (
+        <div>
+          <span class="mono">{source}</span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
       ))}
     </div>
   </section>
+  <section id="research">
+    <SectionHeading index="04" title="Research and innovation" />
+    {preview && <p class="caption">Publication status as reported in my CV.</p>}
+    <dl>
+      {studies.map(({ name, question, url }, i) => (
+        <div>
+          <dt>{url ? <a href={url}>{name}</a> : name}</dt>
+          <dd>
+            {question}
+            {preview && <small>{preview.reports[i]}</small>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
   <section id="about" tabindex="-1">
-    <SectionHeading index="02" title="About Omar" />
+    <SectionHeading index="05" title="Beyond engineering" />
     <div class="about">
       <p class="subheading">
-        I’m a {education.field} graduate based in {profile.city},{" "}
-        {profile.country}.
+        How would you explain a network to someone building their first robot
+        <span>?</span>
       </p>
       <div>
         <p>
-          My interests in applied engineering research start with a practical
-          question. How can a network recognize a threat when the devices it
-          connects have different limits?
+          I’m a {education.field} graduate in {profile.city}. At STEMA,
+          technical presentations brought two parts of my work together —
+          understanding a system and explaining how it works.
         </p>
-        <p>I speak {profile.languages.join(" and ")}.</p>
-        <Action href="/experience/" kind="link">
-          Experience and education
-        </Action>
+        {preview && <p>{preview.leadership}</p>}
+        <p>
+          I communicate in {profile.languages.join(" and ")}. In security, AI
+          and enterprise technology, a decision that makes sense to an engineer
+          still needs to make sense to the person it affects.
+        </p>
       </div>
     </div>
   </section>

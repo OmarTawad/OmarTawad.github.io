@@ -192,3 +192,7 @@ I04 and I05 are available for the local prototype. I01–03 and personal photogr
 ## Phase 03 selection
 
 The local production build uses the supplied profile and links, degree and date, training, professional roles and short project concepts. GPA, honors, certification, leadership and publication claims remain outside public templates pending review. Keep STEMA classification unspecified. No phone, email, CV or photographs added. Original evidence and media are still outstanding.
+
+## Phase 04 review
+
+The local development homepage includes honors, GPA, credential summaries, leadership and CV-reported research status. The build excludes these pending clearance. Research illustrations and questions describe concepts only. SAP speaking, private contact details, downloads and publisher links remain withheld.
