@@ -103,3 +103,7 @@ OmarTawad.github.io/
 |-- package-lock.json
 |-- tsconfig.json
 ```
+
+## Phase 05 · optional motion
+
+Only the homepage loads the preference listener. A guarded dynamic import adds GSAP, ScrollTrigger and Lenis on demand. A document owns one controller with one GSAP context. Ordinary Astro navigation and BFCache page events determine its lifetime. All content, native details, anchors and navigation work independently. See [Motion](MOTION.md) for teardown and performance. No router, React hydration, CDN or deployment changes.

@@ -19,3 +19,9 @@ For each phase record scope, commands, counts, risks, deviations and screenshots
 - [ ] Complete manual accessibility, visual and performance reviews.
 - [ ] Review dependency advisories, asset licenses, claims, generated files, secrets and workflow permissions.
 - [ ] Confirm authorized main revision, rollback artifact and launch approval. Verify HTTPS, routes and assets after Phase 11 publication.
+
+## Phase 05 · browser evidence
+
+Run npm run validate and npm run test:lab on the pinned runtime. tests/e2e/motion.spec.ts adds Chromium checks at the six widths above. The two narrowest emulate touch. Inspect the page with dynamic reduced motion, disrupted optional imports, keyboard navigation, rapid disclosure toggles and repeated page events. CDP counts non-passive wheel handlers. Axe covers motion at 390 and 1440 in addition to the reduced-motion matrix.
+
+Capture cold Resource Timing after the dynamic import settles and profile a 500 px wheel input followed by 750 px on the local production preview. Record browser video separately from timing. Inspect sampled frames in ignored review-artifacts/motion. Repeat on physical touch hardware and trackpads before release.

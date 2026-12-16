@@ -33,8 +33,9 @@ const projects = await selectedProjects();
   <section id="journey">
     <SectionHeading index="02" title="Professional journey" />
     <ol class="timeline">
-      {milestones.map((m) => (
+      {milestones.map((m, i) => (
         <li>
+          {i === 0 && <span class="progress-rule" aria-hidden="true"></span>}
           <span class="mono">{m.dates}</span>
           <div>
             <h3>{m.org}</h3>
@@ -98,3 +99,6 @@ const projects = await selectedProjects();
     </div>
   </section>
 </BaseLayout>
+<script>
+  import "../lib/motion/lifecycle";
+</script>

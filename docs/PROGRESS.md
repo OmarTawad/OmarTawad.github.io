@@ -1,5 +1,13 @@
 # Project OA. progress
 
+## Phase 05 · motion review
+
+Phase 04 integrated at 6f8013b after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49923107834) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49923372023) passed. Pages source reconfirmed by owner after settings API 404.
+
+The owner reviewed and accepted the actual animations, confirmed the GitHub Actions Pages source and authorized branch publication and integration after hosted CI. Branch phase/05-motion-architecture adds optional homepage motion. See [Motion](MOTION.md) for measured budgets and limitations, [QA](QA.md) for regression coverage and review-artifacts/motion for ignored Chromium recordings. No deployment. Five moderate transitive findings remain.
+
+Node 24.24.0 and npm 11.21.3. Clean installation and local validate passed with zero diagnostics across 41 files, clean lint and formatting, four unit tests, three static pages and 17 production browser tests including eight motion tests. All 12 development tests and 32 automated Axe scans passed. Inspected nine local WebM recordings. Cold transfer reached 137,898 bytes with motion and 86,918 bytes with reduced motion. Hardware testing and longer memory profiling remain open.
+
 ## Phase 04 · homepage review
 
 Phase 03 integrated at 732d848 after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49920039591) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49920365755) passed.

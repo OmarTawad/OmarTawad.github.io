@@ -1,37 +1,41 @@
-# Motion plan for Phase 05
+# Phase 05 · homepage motion
 
-Prioritize action feedback, then orientation, then optional storytelling. Start visible with native scrolling, keyboard and anchor behavior. Keep this path on script failure and reduced motion. Test touch, focus and back navigation before enabling smoothing.
+## Ownership and fallback
 
-Scope GSAP timelines to the mounted section. Use matchMedia for viewport and motion preferences. Register ScrollTrigger once and refresh after layout settles. SplitText only for justified headings with an intact accessible name. Revert splits on disposal.
+- src/lib/motion/lifecycle.ts listens for pagehide, pageshow and live media changes. A revision guard invalidates pending imports. Reduced motion skips the optional bundle on initial load. Disabling motion discards the controller and returns native scrolling, static artwork and visible copy. A later opt-in skips the entrance.
+- controller.ts registers ScrollTrigger once and owns a GSAP context, abortable events and optional Lenis. Context revert restores local timelines and triggers. Remove remaining SVG marker matrices, detach the ticker and subscription, destroy Lenis and abort handlers on disposal. No global kill or lag-smoothing change. Native media queries let the page skip imports altogether.
+- Desktop requires 64rem, hover and a fine pointer. One Lenis uses lerp 0.24, autoRaf off, native nested scrolling and syncTouch off. One GSAP ticker supplies milliseconds and each Lenis scroll updates ScrollTrigger. Keyboard, focus, history and pointer input release pending wheel inertia. Native anchors retain browser focus and history. Touch stays native.
+- On the same 500 px wheel input native scrolling was already at 500 at the first sample. Lenis reached 312, 407 and 455 px in the first three roughly 40 ms samples and settled at 500 around sample ten. This short easing keeps most travel near the input. No trackpad hardware observations.
 
-If justified, use one Lenis instance with autoRaf off. Feed its raf milliseconds from one GSAP ticker callback converting seconds by 1000. Forward scroll events to ScrollTrigger.update. Never combine with ScrollSmoother or another frame loop. On navigation, unmount or preference changes detach listeners, ticker and observers, revert contexts and media handlers, kill owned triggers and timelines and destroy Lenis.
+## Choreography
 
-Batch reads before writes. Favor transforms and opacity. Profile dropped frames and bundle deltas on constrained phones. Remove costly effects first. Phase 06 islands must share this lifecycle and pass keyboard, interruption and reduced-motion checks.
+- animation.ts overlaps whole header, location, name, statement, copy and CTA settling movements. About 0.93 s total on desktop. Actions stay available. The original 156 ellipses share a moving layer between a fixed grid and two marker pulses. No idle loop or pointer tracking.
+- Desktop headings, feature media and contact settle once. The journey fills one decorative rule using scaleY from the first to last milestone. Recompute on refresh and disclosure changes. No pinning. Smaller or coarse devices use only a short hero settle and compact diagram pulses.
+- Native project disclosures restart a paused sequence and rewind on close. NetSentinel traces traffic to features, gate, expert and detection. OMAR follows switch, verification, ledger and an illustrative allow decision. PRISM connects clients, PPO, precision indicators and the round. No implementation evidence confirmed numeric precision modes, so use neutral client identifiers. The diagrams remain conceptual.
+- CSS controls reversible feedback without delaying focus. Content never starts hidden. Any Phase 06 island must share scroll ownership, provide static content, avoid competing targets, clean up its own resources and pass the same motion, keyboard and licensing checks.
 
-## Phase 01 storyboard · proposals only
+## Local measurements
 
-Motion should explain a relationship or confirm an action. Start with the simpler alternative. The costs below are estimates to profile in Phase 05. Every link, especially the CV, must be active immediately.
+Cold Chromium preview at 1440 × 900. Resource Timing transfer sizes include response overhead. Timings vary with host load.
 
-| Passage                  | Information and reason                             | Proposed behavior                                                       | Mobile                                   | Reduced motion                 | Expected cost                                   | Simpler alternative              |
-| ------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------- | ------------------------------ | ----------------------------------------------- | -------------------------------- |
-| Hero                     | Connect the name to the portrait in one glance     | One coordinated type and portrait settling gesture with static actions  | Omit translation and text splitting      | Finished frame immediately     | Low composite work, possible image paint delay  | Shared baseline and crop         |
-| Credibility              | Relationship labels need immediate inspection      | No animation                                                            | Stacked text                             | Same                           | None added                                      | Plain list                       |
-| Work                     | Associate a case question with its visual evidence | Short image reveal once, link indicates focus immediately               | Static thumbnail and tap link            | No reveal                      | Medium masking and decode cost                  | Persistent caption and underline |
-| Architecture within work | Explain which boundary data crosses next           | Reader advances one highlighted path at a time, with reset and text key | Use numbered steps below static overview | Instant step changes with text | Medium to high for many paths                   | Numbered figure and ordered list |
-| Journey                  | Relate a milestone to the adjacent date            | Extend a decorative progress rule as already visible entries enter view | Remove the rule                          | Static dates                   | Low if one transform, higher with many triggers | Date column                      |
-| Expertise                | Indicate where proof can be reached                | Immediate focus underline, optional hover change                        | Permanent underline                      | Same                           | Negligible                                      | Standard links                   |
-| Beyond                   | Keep attention on a real contribution              | Still photograph with caption                                           | Text first                               | Same                           | Image decode only                               | Text passage                     |
-| Contact                  | Confirm the selected destination                   | Brief pointer underline change and immediate focus outline              | Static tap affordance                    | Fixed underline                | Low                                             | Native links                     |
+| Metric                                         |         Phase 04 |         Phase 05 |
+| ---------------------------------------------- | ---------------: | ---------------: |
+| HTML bytes                                     |           11,057 |           11,773 |
+| External CSS bytes                             |            3,199 |            3,199 |
+| Font bytes                                     |           70,404 |           70,404 |
+| External JS bytes                              |                0 |           52,522 |
+| Total bytes / requests                         |       84,660 / 4 |      137,898 / 6 |
+| DOM ready / load / first contentful paint (ms) |   55 / 180 / 216 |  194 / 233 / 260 |
+| Frame median / p95 / max (ms)                  | 16.7 / 16.8 / 83 | 16.7 / 16.8 / 50 |
+| Long tasks                                     |        1 × 96 ms |       1 × 148 ms |
+| Main-thread task / script (ms)                 |          229 / 8 |         490 / 49 |
+| Layout count / duration (ms)                   |           2 / 97 |         75 / 173 |
+| Style count / duration (ms)                    |           4 / 29 |         170 / 38 |
+| CLS                                            |                0 |                0 |
 
-No scroll interception, forced loading sequence, endless decoration, cursor chasing or animation-dependent access. Keep keyboard actions immediate. Interrupt and reverse pointer transitions safely. On preference changes or failed setup restore visible content and native anchors.
+Both transfer targets pass. No React client request. The samples include startup and two wheel inputs. Extra animation and scrolling increased main-thread work. Separate CDP traces showed summed raster worker time dropping from 2,230 to 1,421 ms after isolating the filament layer. These are cumulative worker durations. At 0, 5 and 10 preference cycles after teardown, listener counts stayed at 53 and collected JS heap measured 2.88, 3.04 and 3.12 MB. This short sample cannot exclude longer-term growth. Real-device and field performance are pending.
 
-## Resource decisions
-
-The session catalog did not expose emil-design-eng or choreograph. Direct reading of their reviewed project Markdown informed the single grouped entrance, nonblocking timing and immediate keyboard response. No runtime activation is claimed. [Taste guidance](TASTE_REFERENCE.md) informs shared edges, authentic media and removal of decorative effects. Follow [the external review](THIRD_PARTY.md) for licensing. The scroll lab informs ownership only. No source reuse.
-
-Phase 05 may use scoped GSAP timelines for coordination and ScrollTrigger for the single journey rule. Adopt Lenis only after a native comparison. Avoid splitting the main heading unless accessible reading and first paint are preserved.
-
-### Phase 06 React Bits shortlist
+## Phase 06 React Bits shortlist
 
 - **SplitText** for a brief case heading only if word-level emphasis clarifies a choice. Risks include duplicated speech, hydration and reflow after font load. Prefer a whole heading.
 - **ScrollReveal** for one secondary passage if pacing improves comprehension. Watch for competing triggers, low contrast and scroll dependence. Default to visible paragraphs.

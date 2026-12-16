@@ -216,3 +216,45 @@
     padding: var(--s6) var(--gutter);
   }
 }
+.progress-rule {
+  position: absolute;
+  top: 0.6rem;
+  left: -1px;
+  width: 1px;
+  height: 1px;
+  transform-origin: top;
+  background: var(--accent);
+  transform: scaleY(0);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action svg,
+  summary::after {
+    transition:
+      translate var(--feedback),
+      scale var(--feedback);
+  }
+  .action:active svg,
+  summary:active::after {
+    scale: 0.85;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .action:hover svg {
+      translate: 0 2px;
+    }
+    .action:hover svg.out {
+      translate: 2px -2px;
+    }
+    .action:hover svg.up {
+      translate: 0 -2px;
+    }
+    summary:hover::after {
+      scale: 1.2;
+    }
+    #links a:hover,
+    .endline nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.35em;
+    }
+  }
+}
