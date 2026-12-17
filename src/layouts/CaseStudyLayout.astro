@@ -1,0 +1,114 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import ArchitectureFigure from "../components/work/ArchitectureFigure.astro";
+import "../styles/work.css";
+type Project = CollectionEntry<"projects">;
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const p = project.data;
+---
+
+<BaseLayout
+  path={`/work/${project.id}/`}
+  title={p.title + " | Engineering work | Omar Awad"}
+  description={p.summary + " " + p.question}
+>
+  <article class="study">
+    <a href="/work/" class="case-link">
+      ← All engineering work
+    </a>
+    <header class="study-hero">
+      <div>
+        <div class="mono">
+          0{p.diagram + 1} / {p.domain}
+        </div>
+        <h1>
+          {p.title.replace("Bare-Metal", "Bare‑Metal")}
+          <span>.</span>
+        </h1>
+        <p class="lead">{p.summary}</p>
+        <dl>
+          <dt class="mono">Project</dt>
+          <dd>{p.kind}</dd>
+          <dt class="mono">Technical focus</dt>
+          <dd>{p.technologies.join(" · ")}</dd>
+        </dl>
+      </div>
+      <ArchitectureFigure project={project} interactive />
+    </header>
+    <section class="chapter">
+      <h2>{p.question}</h2>
+      <div>
+        <p class="lead">{p.problem}</p>
+        <p>{p.context}</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <h2>Design decisions</h2>
+      <div>
+        {p.decisions.map(([name, text], i) => (
+          <div class="decision">
+            <h3>
+              <span class="mono">0{i + 1}</span>
+              {name}
+            </h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="chapter">
+      <h2>Evaluation</h2>
+      <div>
+        <p>{p.evaluation}</p>
+        {p.results && p.results.length > 0 && (
+          <table>
+            <caption>Measured outcomes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Value</th>
+                <th scope="col">Conditions and limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.results.map((row) => (
+                <tr>
+                  <th scope="row">
+                    <a href={row.source}>{row.metric}</a>
+                  </th>
+                  <td>
+                    {row.value} {row.unit}
+                  </td>
+                  <td>
+                    {row.condition} · {row.limitation}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <h3>Limits and next steps</h3>
+        <p>{p.limits}</p>
+        {p.evidence && (
+          <a class="case-link" href={p.evidence.url}>
+            Source on GitHub · {p.evidence.revision.slice(0, 7)} ↗
+          </a>
+        )}
+      </div>
+    </section>
+    <nav class="case-nav" aria-label="Project navigation">
+      <a class="case-link" href="/work/">
+        ← All work
+      </a>
+      <a href={`/work/${next.id}/`}>
+        <span class="mono">Next study</span>
+        <span class="subheading">{next.data.title} →</span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>

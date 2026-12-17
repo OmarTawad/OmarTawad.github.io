@@ -221,7 +221,13 @@ test("local links, deep links and favicon resolve", async ({
     for (const href of new Set(links)) {
       const link = new URL(href);
       if (link.origin !== baseURL) continue;
-      expect(pages.some(([p]) => p === link.pathname)).toBe(true);
+      expect([
+        ...pages.map(([p]) => p),
+        "/work/",
+        "/work/netsentinel/",
+        "/work/omar/",
+        "/work/prism/",
+      ]).toContain(link.pathname);
       await page.goto(href);
       if (link.hash) await expect(page.locator(link.hash)).toHaveCount(1);
     }

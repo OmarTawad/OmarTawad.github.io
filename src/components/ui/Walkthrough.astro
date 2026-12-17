@@ -11,15 +11,15 @@ const stages = [
   ],
   [
     "Expert routing",
-    "A gate uses those features to choose a specialist model.",
+    "A gate uses the features to assign a weight to each specialist.",
   ],
   [
     "Specialist analysis",
-    "The selected expert examines the flow for patterns it learned during training.",
+    "Each expert examines the flow. The highlighted branch shows one contribution.",
   ],
   [
     "Detection output",
-    "The expert’s assessment informs the intrusion decision. No live traffic is processed.",
+    "A classifier combines the weighted responses. No live traffic is processed.",
   ],
 ];
 ---

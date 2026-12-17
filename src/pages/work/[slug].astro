@@ -1,0 +1,15 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { portfolio } from "../../lib/projects";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+export async function getStaticPaths() {
+  const projects = await portfolio();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<CaseStudyLayout {...Astro.props} />

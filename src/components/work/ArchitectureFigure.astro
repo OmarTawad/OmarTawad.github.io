@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Diagram from "../ui/Diagram.astro";
+import Walkthrough from "../ui/Walkthrough.astro";
+interface Props {
+  project: CollectionEntry<"projects">;
+  interactive?: boolean;
+}
+const {
+  project: { data: p },
+  interactive = false,
+} = Astro.props;
+---
+
+<figure class="architecture">
+  <figcaption class="mono">
+    Fig. 0{p.diagram + 1} /{" "}
+    {p.diagram === 3 ? "Integration status" : "Conceptual flow"}
+  </figcaption>
+  {p.integration ? (
+    <ol class="edge">
+      {p.integration.map(([label, name, body]) => (
+        <li>
+          <span class="mono">{label}</span>
+          <strong>{name}</strong>
+          <span>{body}</span>
+        </li>
+      ))}
+    </ol>
+  ) : p.diagram === 1 ? (
+    <svg class="diagram" viewBox="0 0 410 240" aria-hidden="true" fill="none">
+      {["Switch", "Controller", "Ledger"].map((name, i) => (
+        <g>
+          <text x={50 + i * 155} y="24">
+            {name}
+          </text>
+          <path
+            d={`M${50 + i * 155} 34V227`}
+            stroke="var(--strong)"
+            stroke-dasharray="2 5"
+          />
+        </g>
+      ))}
+      {[
+        [50, 205, 76, "Request"],
+        [205, 360, 121, "Check ID"],
+        [360, 205, 166, "Record"],
+        [205, 50, 211, "Decision"],
+      ].map(([x, end, y, label], i) => (
+        <g>
+          <text x={(Number(x) + Number(end)) / 2} y={Number(y) - 11}>
+            {label}
+          </text>
+          <path
+            stroke={i === 2 ? "var(--secondary)" : "var(--accent)"}
+            stroke-width="2"
+            d={`M${x} ${y}H${end}m${i < 2 ? -9 : 9} -6L${end} ${y}l${i < 2 ? -9 : 9} 6`}
+          />
+        </g>
+      ))}
+    </svg>
+  ) : (
+    <div class:list={[{ "stage-light": interactive && p.diagram === 0 }]}>
+      <Diagram index={p.diagram} />
+    </div>
+  )}
+  {interactive && p.diagram === 0 && <Walkthrough />}
+  <p class="caption">{p.caption}</p>
+</figure>

@@ -196,3 +196,12 @@ The local production build uses the supplied profile and links, degree and date,
 ## Phase 04 review
 
 The local development homepage includes honors, GPA, credential summaries, leadership and CV-reported research status. The build excludes these pending clearance. Research illustrations and questions describe concepts only. SAP speaking, private contact details, downloads and publisher links remain withheld.
+
+## Phase 07 · technical evidence register
+
+Reviewed public source and owner material on 2026-12-17. All four entries require owner confirmation of project mapping, public title, attribution, disclosure scope and release permission. No numerical results cleared.
+
+- NetSentinel. Owner CV and [SDN_AI_GP](https://github.com/OmarTawad/SDN_AI_GP/tree/bcaae65828ff9221a5287ea64d72a0c51e5b692f). Gateway models and dynamic controller support reconstruction error and weighted specialist outputs. README describes replay. Obtain matched run logs and enforcement traces before claiming benchmark or live mitigation.
+- OMAR. Owner CV describes a ledger check for OpenFlow switch trust. Concept only. Request protocol, implementation, threat model and test evidence before naming a stack or claiming security properties.
+- PRISM. [FL_PPO_PRJ](https://github.com/OmarTawad/FL_PPO_PRJ/tree/cf5b47c1583723e6e337d5e190d4fb544d1095a4) controller, quantizer and client code separate precision requests from actual execution. README gives training conditions. Request comparative runs with fallback records before claiming savings or accuracy.
+- Bare-Metal Edge Intelligence. [UniSplit](https://github.com/OmarTawad/unikernel_prj/tree/76cab40d7a959511127eab95dc11ef4a6b487f63) runtime, Pi handoff, QEMU notes and C self-test establish separate transport and inference paths. Owner reports firmware, UART, FDT, heap, GENET, PHY, RX and ARP milestones. Require hardware logs and end-to-end traces before treating these or subsequent connectivity as demonstrated.

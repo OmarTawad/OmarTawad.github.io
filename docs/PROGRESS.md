@@ -1,5 +1,15 @@
 # Project OA. progress
 
+## Phase 07 · engineering case studies
+
+Phase 06 integrated with owner approval. [First CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49930137669) caught transient contrast loss at 9918bc2. Atomic color changes and full-opacity text at 82dc33e passed [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49930848853) before the fast-forward. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49931143556) passed.
+
+Local phase/07-engineering-case-studies adds /work/ and four static studies with original figures, linked homepage previews and source boundaries in [the inventory](CONTENT_INVENTORY.md). No dependency change. Five moderate transitive findings remain. Owner review of public naming, contribution scope and release permission remains open. Owner visually accepted Phase 07, authorized branch publication and conditional integration after CI, and confirmed Pages uses GitHub Actions. Pre-commit validation and all 12 lab tests passed again. No deployment.
+
+Node 24.24.0 and npm 11.21.3. Local validate passed including four unit tests, eight static pages and 31 production browser tests. The keyboard regression now waits for scrolling to settle after two timing failures. All 12 development tests passed on rerun after one interrupted page evaluation. Thirty new Axe scans passed across five routes at six widths from 360 through 1920 px.
+
+Cold production preview at 1440 × 900 transferred 140,366 bytes on home across seven requests including 52,588 bytes of external scripts. Work transferred 79,801 bytes, NetSentinel 80,280, OMAR 78,917, PRISM 79,349 and Bare-Metal Edge 79,115. Each new route made four requests with no external script. Screenshots and walkthrough are local under review-artifacts/case-studies/. Real devices and manual assistive technology review remain outstanding.
+
 ## Phase 06 · signature interactions
 
 Phase 05 integrated at f4f3c2e after [branch CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49926627325) passed. Both main refs matched and [main CI](https://github.com/OmarTawad/OmarTawad.github.io/actions/runs/49926995303) passed.

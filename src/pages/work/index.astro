@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchitectureFigure from "../../components/work/ArchitectureFigure.astro";
+import { portfolio } from "../../lib/projects";
+import "../../styles/work.css";
+const projects = await portfolio();
+---
+
+<BaseLayout
+  path="/work/"
+  title="Engineering work | Omar Awad"
+  description="Explore engineering decisions in network intrusion detection, switch authentication, distributed AI and bare-metal edge inference."
+>
+  <div class="work-index">
+    <header class="work-intro">
+      <span class="mono">Portfolio / Engineering</span>
+      <h1>
+        Selected work<span>.</span>
+      </h1>
+      <p class="lead">
+        Four systems, four decisions. Follow a traffic window, a switch
+        requesting access, a training round and a model split across machines.
+      </p>
+    </header>
+    {projects.map((project) => (
+      <article class="entry">
+        <div>
+          <span class="mono">
+            0{project.data.diagram + 1} / {project.data.domain}
+          </span>
+          <h2>{project.data.title}</h2>
+          <p class="lead">{project.data.summary}</p>
+          <p>{project.data.problem}</p>
+          <a class="case-link" href={`/work/${project.id}/`}>
+            Read case study <span class="sr">about {project.data.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <ArchitectureFigure project={project} />
+      </article>
+    ))}
+  </div>
+</BaseLayout>

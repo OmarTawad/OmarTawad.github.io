@@ -1,0 +1,219 @@
+.work-intro {
+  padding-block: var(--section);
+}
+.work-intro h1,
+.study-hero h1 {
+  margin-block: var(--s5);
+  text-wrap: balance;
+}
+.work-intro p {
+  max-width: 50ch;
+}
+.entry,
+.study-hero,
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  padding-block: var(--section);
+  border-top: 1px solid var(--border);
+}
+.entry:first-of-type {
+  grid-template-columns: 1fr 1.35fr;
+}
+.entry:nth-of-type(even) figure {
+  order: -1;
+}
+.entry h2 {
+  font-size: var(--heading);
+  margin: var(--s4) 0;
+  text-wrap: balance;
+}
+.entry:first-of-type h2 {
+  font-size: var(--large);
+}
+.entry .lead,
+.chapter .lead {
+  color: var(--primary);
+}
+.entry .mono,
+.study-hero .mono,
+.decision .mono,
+.case-nav .mono {
+  color: var(--accent);
+}
+.case-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: var(--s3);
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.4em;
+}
+.entry .case-link,
+.chapter .case-link {
+  margin-top: var(--s5);
+}
+.architecture {
+  margin: 0;
+  background: var(--raised);
+  padding: clamp(1rem, 2.4vw, 2.5rem);
+  min-width: 0;
+}
+.architecture .diagram {
+  max-width: 36rem;
+  margin: var(--s4) auto;
+  font-size: 1rem;
+}
+.architecture .diagram text {
+  font-size: 18px;
+}
+.architecture .caption {
+  margin-top: var(--s5);
+  line-height: 1.55;
+}
+.architecture figcaption.mono {
+  color: var(--secondary);
+}
+.study > .case-link {
+  margin-top: var(--s5);
+}
+.study-hero {
+  border: 0;
+  padding-top: var(--s7);
+}
+.study-hero h1 {
+  font-size: clamp(3rem, 5.9vw, 6rem);
+  hyphens: none;
+  text-wrap: pretty;
+}
+.study-hero dl {
+  margin-top: var(--s7);
+}
+.study-hero dd {
+  margin-top: var(--s1);
+  font-size: var(--body);
+  letter-spacing: normal;
+}
+.study-hero dt + dd + dt {
+  margin-top: var(--s4);
+}
+.chapter {
+  align-items: start;
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.chapter h2 {
+  font-size: var(--heading);
+  text-wrap: balance;
+}
+.chapter h3 {
+  font-size: var(--sub);
+  margin-bottom: var(--s3);
+}
+.chapter p {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.68;
+}
+.chapter p + h3,
+.decision + .decision {
+  margin-top: var(--s7);
+}
+.decision .mono {
+  white-space: nowrap;
+  flex: none;
+}
+.decision h3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+}
+.case-nav {
+  padding-block: var(--s8);
+  border-top: 1px solid var(--border);
+  gap: var(--s6);
+  flex-wrap: wrap;
+}
+.case-nav a:last-child {
+  flex-direction: column;
+  align-items: start;
+  gap: var(--s2);
+}
+.edge {
+  list-style: none;
+  padding: 0;
+  margin: var(--s5) 0;
+}
+.edge li {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3) var(--s5);
+  border-left: 3px solid var(--accent);
+}
+.edge li:nth-child(2) {
+  border-color: var(--strong);
+}
+.edge li:last-child {
+  border-left: 3px dashed var(--strong);
+}
+.edge strong {
+  font-size: var(--lead);
+}
+.edge li > span:last-child {
+  color: var(--secondary);
+}
+.study table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+.study th,
+.study td {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 63.99rem) {
+  .entry,
+  .study-hero,
+  .chapter,
+  .entry:first-of-type {
+    grid-template-columns: 1fr;
+  }
+  .entry:nth-of-type(even) figure {
+    order: 0;
+  }
+  .study-hero dl {
+    margin-top: var(--s5);
+  }
+  .architecture {
+    max-width: 44rem;
+    width: 100%;
+  }
+}
+@media (max-width: 47.99rem) {
+  .study-hero {
+    padding-top: var(--s5);
+  }
+  .work-intro h1,
+  .study-hero h1 {
+    font-size: clamp(2.45rem, 11.5vw, 4.5rem);
+  }
+  .architecture {
+    margin-inline: calc(-1 * var(--gutter));
+    width: auto;
+    padding: var(--s5) var(--gutter);
+  }
+  .architecture .diagram text {
+    font-size: 18px;
+  }
+  .case-nav {
+    padding-block: var(--s7);
+  }
+  .chapter p + h3,
+  .decision + .decision {
+    margin-top: var(--s6);
+  }
+}

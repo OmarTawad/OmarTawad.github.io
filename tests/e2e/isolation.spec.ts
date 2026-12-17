@@ -11,6 +11,11 @@ test("only approved public routes and assets reach the build", async ({
     "404.html",
     "experience/index.html",
     "index.html",
+    "work/bare-metal-edge/index.html",
+    "work/index.html",
+    "work/netsentinel/index.html",
+    "work/omar/index.html",
+    "work/prism/index.html",
   ]);
   expect(files.filter((p) => p.endsWith(".woff2"))).toHaveLength(2);
   for (const name of files) {

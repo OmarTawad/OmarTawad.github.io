@@ -111,3 +111,7 @@ Only the homepage loads the preference listener. A guarded dynamic import adds G
 ## Phase 06 · interaction boundary
 
 Walkthrough.astro renders all five steps and one SVG. Native buttons enhance the readout independently of the optional controller. Without script the list stays visible. A stagechange event lets the existing GSAP context settle the readout. The document owns button handlers and the motion controller owns its abortable subscription. No client:load, client:idle or client:visible island. Deferring React would still charge the runtime when readers reach the feature.
+
+## Phase 07 · static portfolio
+
+The projects collection validates study content and evidence metadata at build time. The Work index and getStaticPaths share the project list. CaseStudyLayout renders the common structure, next link and optional evidence sections. ArchitectureFigure renders project-specific SVGs with text equivalents. NetSentinel shares the homepage walkthrough. Work routes use native navigation with no client framework hydration. Keep publication decisions in the editorial register and review the sitemap when changing slugs.

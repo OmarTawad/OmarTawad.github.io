@@ -29,6 +29,9 @@ const projects = await selectedProjects();
         ))}
       </div>
     </div>
+    <Action href="/work/" kind="secondary">
+      All engineering work
+    </Action>
   </section>
   <section id="journey">
     <SectionHeading index="02" title="Professional journey" />
@@ -102,3 +105,13 @@ const projects = await selectedProjects();
 <script>
   import "../lib/motion/lifecycle";
 </script>
+<style>
+  #work :global(.study-link) {
+    padding-inline: 0;
+    width: fit-content;
+  }
+  #work > :global(.action) {
+    margin-top: var(--s7);
+    width: fit-content;
+  }
+</style>

@@ -49,3 +49,7 @@ Request board and software versions, model inputs, network conditions, warm-up p
 | 13 Repository and supporting evidence | Give approved revision links, authorship, license, diagram credits and citation or publication status.           |
 
 Publish a flagship only with confirmed scope, contribution, technical artifact, limitations and public clearance. If fewer than three qualify, show fewer. Keep a proposal separate from completed work. Use a public summary when private material cannot be released and omit any claim that cannot be substantiated.
+
+## Phase 07 · claim boundaries
+
+Distinguish implementation, documented procedure, owner report and proposal in each figure and narrative. Use neutral project language until individual contributions are confirmed. Publish a measurement only with its metric, unit, conditions, source revision, run evidence, limitations and permission. Example output and simulated checks cannot substantiate hardware results. Withhold paper and publication claims pending confirmation.

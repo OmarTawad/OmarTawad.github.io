@@ -42,5 +42,10 @@ const { Content } = await render(project);
       </summary>
       <Content />
     </details>
+    {!status && (
+      <a class="action link study-link" href={`/work/${project.id}/`}>
+        Read the {p.title} case study
+      </a>
+    )}
   </div>
 </article>

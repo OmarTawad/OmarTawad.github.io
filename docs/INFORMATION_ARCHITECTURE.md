@@ -1,6 +1,6 @@
 # Proposed navigation and release gates
 
-Phase 03 ships `/` and `/experience/`. Work and About use `/#work` and `/#about`. Contact targets the shared footer on each page. The custom `/404.html` is excluded from indexing. The following table describes future expansion, subject to readiness. Start with a name link to Home, then Work, Experience, About and Contact in reading order. Use section anchors until destinations qualify. Keep CV access independent of menus and animation. Offer GitHub and LinkedIn as labelled external links. Add Research and Insights when each answers a different visitor question. Direct case links must work without home or scripting.
+Shared navigation links to `/`, `/experience/` and `/work/`. The homepage retains `/#work` and `/#about`. Contact targets the shared footer on each page. The custom `/404.html` is excluded from indexing. The following table describes future expansion, subject to readiness. Start with a name link to Home, then Work, Experience, About and Contact in reading order. Use section anchors until destinations qualify. Keep CV access independent of menus and animation. Offer GitHub and LinkedIn as labelled external links. Add Research and Insights when each answers a different visitor question. Direct case links must work without home or scripting.
 
 | Destination         | Purpose and audience                                    | Content and evidence                                                  | Primary action    | Secondary action    | Relationship                                 | Search intent                             | Ready when                                                                  |
 | ------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- | ----------------- | ------------------- | -------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
@@ -17,3 +17,7 @@ Phase 03 ships `/` and `/experience/`. Work and About use `/#work` and `/#about`
 ## Consolidation
 
 Keep About, Experience and Contact on home while brief. Link a single substantive case directly from home and return to its work anchor. Fold early research methods into that case and retain unpublished notes privately. Defer both writing routes until editorial review. Never link to an empty index. Use one canonical home for each claim and link to it from summaries. When splitting sections, preserve old anchors with onward links. Test both directions, headings, unique metadata and keyboard access before exposing each destination.
+
+## Phase 07 · work journeys
+
+The homepage preview links into individual studies. The Work index leads with NetSentinel and continues through OMAR, PRISM and Bare-Metal Edge Intelligence. Each /work/{slug}/ route offers a next project and a return to the index. All five paths have sitemap entries.

@@ -69,7 +69,7 @@ export const studies: Study[] = [
   {
     name: "NetSentinel",
     question:
-      "Which traffic features should guide the choice of a specialist detector?",
+      "How should traffic features affect the weight given to each specialist?",
   },
   {
     name: "OMAR",

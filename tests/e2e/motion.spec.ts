@@ -103,6 +103,8 @@ test("wheel ownership, keyboard, preference and page lifecycle", async ({
   const wheel = async () => {
     await page.mouse.wheel(0, 400);
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(400);
+    // A rounded pixel position can precede the last smooth-scroll frame.
+    await expect(root).not.toHaveClass(/lenis-scrolling/);
     await page.keyboard.press("End");
     await expect
       .poll(() =>
@@ -111,8 +113,10 @@ test("wheel ownership, keyboard, preference and page lifecycle", async ({
         ),
       )
       .toBeLessThan(1);
+    await expect(root).not.toHaveClass(/lenis-scrolling/);
     await page.keyboard.press("Home");
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(root).not.toHaveClass(/lenis-scrolling/);
   };
   await expect(root).toHaveClass(/lenis/);
   await page.evaluate(() => {
